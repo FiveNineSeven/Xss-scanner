@@ -1,0 +1,26 @@
+# Xsscaner Docker Dependencies
+# Python 版本要求: >=3.7
+
+# Core dependencies from requirements.txt
+requests>=2.25.1
+beautifulsoup4>=4.9.3
+colorama>=0.4.4
+psutil>=5.8.0
+wheel>=0.36.0
+setuptools>=50.0.0
+
+# API Server dependencies
+fastapi>=0.68.0
+uvicorn[standard]>=0.15.0
+python-multipart>=0.0.5
+
+# Additional production dependencies
+gunicorn>=20.1.0
+aiofiles>=0.7.0
+
+# Security and monitoring
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+
+# Optional: Enhanced logging and monitoring
+structlog>=21.1.0
