@@ -1,0 +1,1105 @@
+2026-05-07 11:13:48,905 [INFO] Loaded AI config from ai_config.json
+2026-05-07 11:14:11,489 [INFO] Initializing scan task: test
+2026-05-07 11:14:11,490 [INFO] Target URL: http://localhost:7000/
+2026-05-07 11:14:11,491 [INFO] Output directory: scan_results\test
+2026-05-07 11:14:11,492 [INFO] ============================================================
+2026-05-07 11:14:11,492 [INFO] XSStrike URL Scan Mode
+2026-05-07 11:14:11,492 [INFO] ============================================================
+2026-05-07 11:14:11,493 [INFO] Executing command: C:\ProgramData\miniconda3\python.exe C:\Users\ASUS\Desktop\Xsscaner\XSStrike\xsstrike.py -u http://localhost:7000/ -t 5 -d 0 --console-log-level INFO --crawl -l 2
+2026-05-07 11:14:11,494 [INFO] Working directory: C:\Users\ASUS\Desktop\Xsscaner\XSStrike
+2026-05-07 11:15:04,611 [INFO] URL cleanup complete: 44 valid URLs (original: 48)
+2026-05-07 11:15:04,613 [INFO] XSStrike injection points saved: scan_results\test\1_xsstrike_url_scan\injectable_urls.txt
+2026-05-07 11:15:04,613 [INFO] XSStrike URL scan found 44 valid injection points
+2026-05-07 11:15:04,614 [INFO] XSStrike vulnerability findings saved: scan_results\test\1_xsstrike_url_scan\vulnerable_findings.json
+2026-05-07 11:15:04,615 [INFO] ============================================================
+2026-05-07 11:15:04,615 [INFO] Dalfox URL Scan Mode (crawler auto-discovery)
+2026-05-07 11:15:04,615 [INFO] ============================================================
+2026-05-07 11:15:04,615 [INFO] 
+Trying strategy: 
+2026-05-07 11:15:04,615 [INFO] Using custom crawler + Dalfox URL scan
+2026-05-07 11:15:04,616 [INFO] Starting crawler to discover URLs, max depth: 2
+2026-05-07 11:15:04,616 [INFO] Crawling (depth 0): http://localhost:7000/
+2026-05-07 11:15:04,642 [INFO] URL filtering complete: 134 -> 91
+2026-05-07 11:15:04,642 [INFO] Crawler complete, discovered 134 URLs, filtered to 50 high-quality URLs
+2026-05-07 11:15:04,643 [INFO] Saved 50 discovered URLs to: scan_results\test\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 11:15:04,644 [INFO] Method 1: Individual URL scanning
+2026-05-07 11:15:04,644 [INFO]     (1/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?test=
+2026-05-07 11:15:04,846 [INFO]     (2/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?param=
+2026-05-07 11:15:05,045 [INFO]     (3/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?input=
+2026-05-07 11:15:05,239 [INFO]     (4/20) : http://localhost:7000/xss/dom/domwrite?in=abc?test=
+2026-05-07 11:15:05,986 [INFO] Found 3 vulnerabilities
+2026-05-07 11:15:05,987 [INFO]     (5/20) : http://localhost:7000/xss/dom/domwrite?in=abc?input=
+2026-05-07 11:15:06,646 [INFO] Found 3 vulnerabilities
+2026-05-07 11:15:06,647 [INFO]     (6/20) : http://localhost:7000/xss/dom/domwrite?in=abc?param=
+2026-05-07 11:15:07,317 [INFO] Found 3 vulnerabilities
+2026-05-07 11:15:07,318 [INFO]     (7/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?input=
+2026-05-07 11:15:07,544 [INFO]     (8/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?param=
+2026-05-07 11:15:07,764 [INFO]     (9/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?test=
+2026-05-07 11:15:07,964 [INFO]     (10/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?input=
+2026-05-07 11:15:08,166 [INFO]     (11/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?test=
+2026-05-07 11:15:08,370 [INFO]     (12/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?param=
+2026-05-07 11:15:08,605 [INFO]     (13/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?param=
+2026-05-07 11:15:08,967 [INFO]     (14/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?input=
+2026-05-07 11:15:09,345 [INFO]     (15/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?test=
+2026-05-07 11:15:09,748 [INFO]     (16/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?in=
+2026-05-07 11:15:09,962 [INFO]     (17/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz
+2026-05-07 11:15:10,173 [INFO]     (18/20) : http://localhost:7000/xss/dom/domwrite_hash?in=
+2026-05-07 11:15:10,780 [INFO]     (19/20) : http://localhost:7000/xss/dom/domwrite_hash?param=
+2026-05-07 11:15:11,499 [INFO]     (20/20) : http://localhost:7000/xss/dom/domwrite_hash_urlstyle?in=
+2026-05-07 11:15:12,191 [INFO] Method 2: Batch file scanning
+2026-05-07 11:15:12,191 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 11:15:25,075 [INFO]      : 0
+2026-05-07 11:15:25,131 [INFO] Crawler mode total found 125 vulnerabilities
+2026-05-07 11:15:25,131 [INFO]  found 125 vulnerabilities
+2026-05-07 11:15:25,131 [INFO] 
+Trying strategy: 
+2026-05-07 11:15:25,131 [INFO] Using XSStrike discovered injection points
+2026-05-07 11:15:25,133 [INFO] Found 44 XSStrike injection points
+2026-05-07 11:15:25,134 [INFO] Method 1: Individual injection point precise scanning
+2026-05-07 11:15:25,134 [INFO]     (1/30) : http://localhost:7000/xss/dom/domwrite?in=...
+2026-05-07 11:15:25,824 [INFO] Found 3 vulnerabilities
+2026-05-07 11:15:25,825 [INFO]     (2/30) : http://localhost:7000/xss/reflect/backslash1?in=...
+2026-05-07 11:15:26,213 [INFO]     (3/30) : http://localhost:7000/xss/reflect/basic?in=...
+2026-05-07 11:15:26,621 [INFO] Found 2 vulnerabilities
+2026-05-07 11:15:26,621 [INFO]     (4/30) : http://localhost:7000/xss/reflect/basic_in_tag?in=...
+2026-05-07 11:15:27,010 [INFO] Found 1 vulnerabilities
+2026-05-07 11:15:27,011 [INFO]     (5/30) : http://localhost:7000/xss/reflect/doubq1?in=...
+2026-05-07 11:15:27,433 [INFO] Found 5 vulnerabilities
+2026-05-07 11:15:27,434 [INFO]     (6/30) : http://localhost:7000/xss/reflect/enc2?in=...
+2026-05-07 11:15:27,821 [INFO] Found 2 vulnerabilities
+2026-05-07 11:15:27,821 [INFO]     (7/30) : http://localhost:7000/xss/reflect/enc2_fp?in=...
+2026-05-07 11:15:28,188 [INFO] Found 1 vulnerabilities
+2026-05-07 11:15:28,189 [INFO]     (8/30) : http://localhost:7000/xss/reflect/full1?in=...
+2026-05-07 11:15:28,557 [INFO] Found 1 vulnerabilities
+2026-05-07 11:15:28,558 [INFO]     (9/30) : http://localhost:7000/xss/reflect/full_cookies1?in=...
+2026-05-07 11:15:28,782 [INFO]     (10/30) : http://localhost:7000/xss/reflect/full_headers1?in=...
+2026-05-07 11:15:29,012 [INFO]     (11/30) : http://localhost:7000/xss/reflect/full_useragent1?in=...
+2026-05-07 11:15:29,222 [INFO]     (12/30) : http://localhost:7000/xss/reflect/js3?in=...
+2026-05-07 11:15:29,637 [INFO]     (13/30) : http://localhost:7000/xss/reflect/js3_fp?in=...
+2026-05-07 11:15:30,095 [INFO] Found 1 vulnerabilities
+2026-05-07 11:15:30,096 [INFO]     (14/30) : http://localhost:7000/xss/reflect/js3_notags?in=...
+2026-05-07 11:15:30,471 [INFO]     (15/30) : http://localhost:7000/xss/reflect/js3_notags_fp?in=...
+2026-05-07 11:15:30,844 [INFO] Found 1 vulnerabilities
+2026-05-07 11:15:30,844 [INFO]     (16/30) : http://localhost:7000/xss/reflect/js3_search_fp?in=...
+2026-05-07 11:15:32,641 [INFO] Found 1 vulnerabilities
+2026-05-07 11:15:32,642 [INFO]     (17/30) : http://localhost:7000/xss/reflect/js4_dq?in=...
+2026-05-07 11:15:33,046 [INFO] Found 1 vulnerabilities
+2026-05-07 11:15:33,046 [INFO]     (18/30) : http://localhost:7000/xss/reflect/js4_dq_fp?in=...
+2026-05-07 11:15:33,454 [INFO] Found 2 vulnerabilities
+2026-05-07 11:15:33,455 [INFO]     (19/30) : http://localhost:7000/xss/reflect/js6_sq?in=...
+2026-05-07 11:15:33,853 [INFO] Found 1 vulnerabilities
+2026-05-07 11:15:33,854 [INFO]     (20/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?in=...
+2026-05-07 11:15:34,324 [INFO] Found 2 vulnerabilities
+2026-05-07 11:15:34,325 [INFO]     (21/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?question_box=...
+2026-05-07 11:15:35,147 [INFO]     (22/30) : http://localhost:7000/xss/reflect/js6_sq_fp?in=...
+2026-05-07 11:15:35,646 [INFO] Found 2 vulnerabilities
+2026-05-07 11:15:35,647 [INFO]     (23/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=...
+2026-05-07 11:15:36,403 [INFO]     (24/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=&page=&question_box=&source=&...
+2026-05-07 11:15:39,203 [INFO]     (25/30) : http://localhost:7000/xss/reflect/js6_sq_fp?page=...
+2026-05-07 11:15:40,146 [INFO]     (26/30) : http://localhost:7000/xss/reflect/js6_sq_fp?question_box=...
+2026-05-07 11:15:40,905 [INFO]     (27/30) : http://localhost:7000/xss/reflect/js6_sq_fp?source=...
+2026-05-07 11:15:41,707 [INFO]     (28/30) : http://localhost:7000/xss/reflect/js6_sq_fp?startover=...
+2026-05-07 11:15:42,428 [INFO]     (29/30) : http://localhost:7000/xss/reflect/js6_sq_fp?y=...
+2026-05-07 11:15:43,265 [INFO]     (30/30) : http://localhost:7000/xss/reflect/js_script_close?in=...
+2026-05-07 11:15:43,697 [INFO] Found 2 vulnerabilities
+2026-05-07 11:15:43,698 [INFO] Method 2: Batch scan remaining injection points
+2026-05-07 11:15:43,698 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test\injectable_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 11:15:43,795 [INFO]      : 1
+2026-05-07 11:15:43,795 [INFO] Known injection points mode total found 144 vulnerabilities
+2026-05-07 11:15:43,796 [INFO]  found 144 vulnerabilities
+2026-05-07 11:15:43,796 [INFO] 
+Trying strategy: 
+2026-05-07 11:15:43,796 [INFO] Using hybrid mode scanning
+2026-05-07 11:15:43,881 [INFO]  found 0 vulnerabilities
+2026-05-07 11:15:43,886 [INFO] False positive detection complete: filtered 111 false positives
+2026-05-07 11:15:43,887 [INFO] URL: 144 -> 33 
+2026-05-07 11:15:43,889 [INFO] Dalfox text report saved: scan_results\test\2_dalfox_url_scan\dalfox_url_report.txt
+2026-05-07 11:15:43,889 [INFO] Dalfox URL scan completed! Best strategy: , found 33 real vulnerabilities
+2026-05-07 11:15:43,890 [INFO] ============================================================
+2026-05-07 11:15:43,890 [INFO] Dalfox File Scan Mode (based on XSStrike generated injection points)
+2026-05-07 11:15:43,890 [INFO] ============================================================
+2026-05-07 11:15:43,892 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\3_dalfox_file_scan\dalfox_file_report.json --format json --timeout 30 --delay 0 --mining-dom --mining-dict --skip-bav --worker 5 --silence
+2026-05-07 11:15:43,892 [INFO] Injection points file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 11:15:43,892 [INFO] Output file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\3_dalfox_file_scan\dalfox_file_report.json
+2026-05-07 11:15:58,529 [INFO] Dalfox return code: 0
+2026-05-07 11:15:58,529 [INFO] Dalfox standard output: [
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Balert%281%29%3B","param":"","payload":"","evidence":"","cwe":"CWE-79","severity":"High","message_str":"Triggered XSS Payload (found dialog in headless)"},
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Cimg%2Fsrc%2Fonerror%3D.1%7Calert%601%60%3E","param":"","payload":"","evidence":"","cwe":"CWE-79...
+2026-05-07 11:15:58,529 [WARNING] Dalfox error output: 2026/05/07 11:15:44 ERROR: could not unmarshal event: json: unable to unmarshal JSON string into Go network.IPAddressSpace within "/resourceIPAddressSpace": unknown IPAddressSpace value: Loopback
+...
+2026-05-07 11:15:58,731 [INFO] Dalfox File scan complete, found 115 potential vulnerabilities
+2026-05-07 11:15:58,731 [INFO] False positive detection complete: filtered 103 false positives
+2026-05-07 11:15:58,731 [INFO] After false positive filtering, 12 real vulnerabilities remain
+2026-05-07 11:15:58,733 [INFO] Dalfox text report saved: scan_results\test\3_dalfox_file_scan\dalfox_file_report.txt
+2026-05-07 11:15:58,734 [INFO] ============================================================
+2026-05-07 11:15:58,734 [INFO] Step 4: Merge and deduplicate results
+2026-05-07 11:15:58,734 [INFO] ============================================================
+2026-05-07 11:15:58,754 [INFO] XSStrike found vulnerabilities: 30
+2026-05-07 11:15:58,772 [INFO] Dalfox found vulnerabilities: 12
+2026-05-07 11:15:58,773 [INFO] Total before deduplication: 42 vulnerabilities
+2026-05-07 11:15:58,773 [INFO] Total after deduplication: 42 unique vulnerabilities
+2026-05-07 11:15:58,775 [INFO] False positive detection complete: filtered 21 false positives
+2026-05-07 11:15:58,776 [INFO] After false positive filtering: 21 real vulnerabilities
+2026-05-07 11:15:58,778 [INFO] Final results saved: scan_results\test\final_xss_results.json
+2026-05-07 11:15:58,779 [INFO] Scan summary saved: scan_results\test\scan_summary.txt
+2026-05-07 11:15:58,779 [INFO] 
+============================================================
+2026-05-07 11:15:58,779 [INFO] Executing intelligent optimization deduplication...
+2026-05-07 11:15:58,779 [INFO] ============================================================
+2026-05-07 11:15:58,779 [INFO] Found 14 independent injection points
+2026-05-07 11:15:58,783 [INFO] Intelligent optimization completed!
+2026-05-07 11:15:58,783 [INFO] Original vulnerability count: 42
+2026-05-07 11:15:58,784 [INFO] After false positive filtering: 21
+2026-05-07 11:15:58,784 [INFO] Optimized injection points: 14
+2026-05-07 11:15:58,784 [INFO] Overall deduplication rate: 66.7%
+2026-05-07 11:15:58,784 [INFO] 
+Severity distribution:
+2026-05-07 11:15:58,784 [INFO]   High: 6 
+2026-05-07 11:15:58,784 [INFO]   Medium: 1 
+2026-05-07 11:15:58,785 [INFO]   Unknown: 7 
+2026-05-07 11:15:58,785 [INFO] 
+Optimized output files:
+2026-05-07 11:15:58,785 [INFO]   Optimized results: scan_results\test\optimized_xss_results.json
+2026-05-07 11:15:58,785 [INFO]   Summary report: scan_results\test\injection_points_summary.txt
+2026-05-07 11:15:58,785 [INFO]   Simplified list: scan_results\test\injection_points_simple.txt
+2026-05-07 11:15:58,786 [INFO] Loaded AI config from ai_config.json
+2026-05-07 11:15:58,787 [INFO] ============================================================
+2026-05-07 11:15:58,787 [INFO] Step 5: AI-powered vulnerability analysis
+2026-05-07 11:15:58,787 [INFO] ============================================================
+2026-05-07 11:15:58,787 [INFO] Using optimized results for AI analysis
+2026-05-07 11:15:58,810 [INFO] Analyzing 14 vulnerabilities with AI (api/gpt-5.5)...
+2026-05-07 11:15:58,811 [INFO] Calling API: https://yunwu.ai/chat/completions (model=gpt-5.5)
+2026-05-07 11:16:00,439 [INFO] HTTP Request: POST https://yunwu.ai/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 11:16:00,441 [ERROR] Failed to parse AI response as JSON: Expecting value: line 1 column 1 (char 0)
+2026-05-07 11:16:00,441 [ERROR] Raw response (0 chars): 
+2026-05-07 11:16:00,441 [ERROR] AI analysis failed: AI returned invalid JSON: Expecting value: line 1 column 1 (char 0)
+2026-05-07 11:16:00,441 [WARNING] Continuing without AI analysis
+2026-05-07 11:18:11,196 [INFO] Loaded AI config from ai_config.json
+2026-05-07 11:18:14,266 [INFO] Loaded AI config from ai_config.json
+2026-05-07 11:18:45,080 [INFO] Initializing scan task: test
+2026-05-07 11:18:45,081 [INFO] Target URL: http://localhost:7000/
+2026-05-07 11:18:45,081 [INFO] Output directory: scan_results\test
+2026-05-07 11:18:45,082 [INFO] ============================================================
+2026-05-07 11:18:45,083 [INFO] XSStrike URL Scan Mode
+2026-05-07 11:18:45,083 [INFO] ============================================================
+2026-05-07 11:18:45,084 [INFO] Executing command: C:\ProgramData\miniconda3\python.exe C:\Users\ASUS\Desktop\Xsscaner\XSStrike\xsstrike.py -u http://localhost:7000/ -t 5 -d 0 --console-log-level INFO --crawl -l 2
+2026-05-07 11:18:45,084 [INFO] Working directory: C:\Users\ASUS\Desktop\Xsscaner\XSStrike
+2026-05-07 11:25:51,653 [ERROR] XSStrike execution failed:
+2026-05-07 11:26:07,900 [INFO] Loaded AI config from ai_config.json
+2026-05-07 11:26:08,087 [INFO] Loaded AI config from ai_config.json
+2026-05-07 11:26:37,431 [INFO] Initializing scan task: test
+2026-05-07 11:26:37,431 [INFO] Target URL: http://localhost:7000/
+2026-05-07 11:26:37,432 [INFO] Output directory: scan_results\test
+2026-05-07 11:26:37,432 [INFO] ============================================================
+2026-05-07 11:26:37,432 [INFO] XSStrike URL Scan Mode
+2026-05-07 11:26:37,433 [INFO] ============================================================
+2026-05-07 11:26:37,434 [INFO] Executing command: C:\ProgramData\miniconda3\python.exe C:\Users\ASUS\Desktop\Xsscaner\XSStrike\xsstrike.py -u http://localhost:7000/ -t 5 -d 0 --console-log-level INFO --crawl -l 2
+2026-05-07 11:26:37,434 [INFO] Working directory: C:\Users\ASUS\Desktop\Xsscaner\XSStrike
+2026-05-07 11:27:24,089 [INFO] URL cleanup complete: 44 valid URLs (original: 48)
+2026-05-07 11:27:24,090 [INFO] XSStrike injection points saved: scan_results\test\1_xsstrike_url_scan\injectable_urls.txt
+2026-05-07 11:27:24,091 [INFO] XSStrike URL scan found 44 valid injection points
+2026-05-07 11:27:24,092 [INFO] XSStrike vulnerability findings saved: scan_results\test\1_xsstrike_url_scan\vulnerable_findings.json
+2026-05-07 11:27:24,093 [INFO] ============================================================
+2026-05-07 11:27:24,093 [INFO] Dalfox URL Scan Mode (crawler auto-discovery)
+2026-05-07 11:27:24,093 [INFO] ============================================================
+2026-05-07 11:27:24,093 [INFO] 
+Trying strategy: 
+2026-05-07 11:27:24,094 [INFO] Using custom crawler + Dalfox URL scan
+2026-05-07 11:27:24,094 [INFO] Starting crawler to discover URLs, max depth: 2
+2026-05-07 11:27:24,094 [INFO] Crawling (depth 0): http://localhost:7000/
+2026-05-07 11:27:24,111 [INFO] URL filtering complete: 134 -> 91
+2026-05-07 11:27:24,111 [INFO] Crawler complete, discovered 134 URLs, filtered to 50 high-quality URLs
+2026-05-07 11:27:24,113 [INFO] Saved 50 discovered URLs to: scan_results\test\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 11:27:24,113 [INFO] Method 1: Individual URL scanning
+2026-05-07 11:27:24,113 [INFO]     (1/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?param=
+2026-05-07 11:27:24,346 [INFO]     (2/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?input=
+2026-05-07 11:27:24,561 [INFO]     (3/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?test=
+2026-05-07 11:27:24,765 [INFO]     (4/20) : http://localhost:7000/xss/dom/domwrite?in=abc?input=
+2026-05-07 11:27:25,388 [INFO] Found 3 vulnerabilities
+2026-05-07 11:27:25,389 [INFO]     (5/20) : http://localhost:7000/xss/dom/domwrite?in=abc?test=
+2026-05-07 11:27:26,039 [INFO] Found 3 vulnerabilities
+2026-05-07 11:27:26,040 [INFO]     (6/20) : http://localhost:7000/xss/dom/domwrite?in=abc?param=
+2026-05-07 11:27:26,744 [INFO] Found 3 vulnerabilities
+2026-05-07 11:27:26,746 [INFO]     (7/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?input=
+2026-05-07 11:27:27,103 [INFO]     (8/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?test=
+2026-05-07 11:27:27,474 [INFO]     (9/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?param=
+2026-05-07 11:27:27,843 [INFO]     (10/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?param=
+2026-05-07 11:27:28,068 [INFO]     (11/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?input=
+2026-05-07 11:27:28,272 [INFO]     (12/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?test=
+2026-05-07 11:27:28,474 [INFO]     (13/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?test=
+2026-05-07 11:27:28,675 [INFO]     (14/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?param=
+2026-05-07 11:27:28,878 [INFO]     (15/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?input=
+2026-05-07 11:27:29,080 [INFO]     (16/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz
+2026-05-07 11:27:29,282 [INFO]     (17/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?in=
+2026-05-07 11:27:29,485 [INFO]     (18/20) : http://localhost:7000/xss/dom/domwrite?in=abc
+2026-05-07 11:27:30,223 [INFO] Found 3 vulnerabilities
+2026-05-07 11:27:30,224 [INFO]     (19/20) : http://localhost:7000/xss/dom/domwrite?param=
+2026-05-07 11:27:30,978 [INFO] Found 3 vulnerabilities
+2026-05-07 11:27:30,979 [INFO]     (20/20) : http://localhost:7000/xss/dom/domwrite_hash?param=
+2026-05-07 11:27:31,729 [INFO] Method 2: Batch file scanning
+2026-05-07 11:27:31,730 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 11:27:48,259 [INFO]      : 0
+2026-05-07 11:27:48,306 [INFO] Crawler mode total found 98 vulnerabilities
+2026-05-07 11:27:48,307 [INFO]  found 98 vulnerabilities
+2026-05-07 11:27:48,307 [INFO] 
+Trying strategy: 
+2026-05-07 11:27:48,307 [INFO] Using XSStrike discovered injection points
+2026-05-07 11:27:48,309 [INFO] Found 44 XSStrike injection points
+2026-05-07 11:27:48,309 [INFO] Method 1: Individual injection point precise scanning
+2026-05-07 11:27:48,309 [INFO]     (1/30) : http://localhost:7000/xss/dom/domwrite?in=...
+2026-05-07 11:27:49,023 [INFO] Found 3 vulnerabilities
+2026-05-07 11:27:49,024 [INFO]     (2/30) : http://localhost:7000/xss/reflect/backslash1?in=...
+2026-05-07 11:27:49,435 [INFO]     (3/30) : http://localhost:7000/xss/reflect/basic?in=...
+2026-05-07 11:27:49,825 [INFO] Found 1 vulnerabilities
+2026-05-07 11:27:49,826 [INFO]     (4/30) : http://localhost:7000/xss/reflect/basic_in_tag?in=...
+2026-05-07 11:27:50,298 [INFO] Found 5 vulnerabilities
+2026-05-07 11:27:50,299 [INFO]     (5/30) : http://localhost:7000/xss/reflect/doubq1?in=...
+2026-05-07 11:27:50,682 [INFO] Found 2 vulnerabilities
+2026-05-07 11:27:50,683 [INFO]     (6/30) : http://localhost:7000/xss/reflect/enc2?in=...
+2026-05-07 11:27:51,047 [INFO] Found 2 vulnerabilities
+2026-05-07 11:27:51,048 [INFO]     (7/30) : http://localhost:7000/xss/reflect/enc2_fp?in=...
+2026-05-07 11:27:51,409 [INFO] Found 1 vulnerabilities
+2026-05-07 11:27:51,409 [INFO]     (8/30) : http://localhost:7000/xss/reflect/full1?in=...
+2026-05-07 11:27:51,803 [INFO] Found 3 vulnerabilities
+2026-05-07 11:27:51,804 [INFO]     (9/30) : http://localhost:7000/xss/reflect/full_cookies1?in=...
+2026-05-07 11:27:52,012 [INFO]     (10/30) : http://localhost:7000/xss/reflect/full_headers1?in=...
+2026-05-07 11:27:52,226 [INFO]     (11/30) : http://localhost:7000/xss/reflect/full_useragent1?in=...
+2026-05-07 11:27:52,446 [INFO]     (12/30) : http://localhost:7000/xss/reflect/js3?in=...
+2026-05-07 11:27:52,821 [INFO]     (13/30) : http://localhost:7000/xss/reflect/js3_fp?in=...
+2026-05-07 11:27:53,195 [INFO] Found 1 vulnerabilities
+2026-05-07 11:27:53,196 [INFO]     (14/30) : http://localhost:7000/xss/reflect/js3_notags?in=...
+2026-05-07 11:27:53,569 [INFO]     (15/30) : http://localhost:7000/xss/reflect/js3_notags_fp?in=...
+2026-05-07 11:27:53,947 [INFO] Found 1 vulnerabilities
+2026-05-07 11:27:53,947 [INFO]     (16/30) : http://localhost:7000/xss/reflect/js3_search_fp?in=...
+2026-05-07 11:27:55,653 [INFO] Found 1 vulnerabilities
+2026-05-07 11:27:55,653 [INFO]     (17/30) : http://localhost:7000/xss/reflect/js4_dq?in=...
+2026-05-07 11:27:56,036 [INFO] Found 1 vulnerabilities
+2026-05-07 11:27:56,037 [INFO]     (18/30) : http://localhost:7000/xss/reflect/js4_dq_fp?in=...
+2026-05-07 11:27:56,414 [INFO] Found 2 vulnerabilities
+2026-05-07 11:27:56,415 [INFO]     (19/30) : http://localhost:7000/xss/reflect/js6_sq?in=...
+2026-05-07 11:27:56,797 [INFO] Found 1 vulnerabilities
+2026-05-07 11:27:56,798 [INFO]     (20/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?in=...
+2026-05-07 11:27:57,174 [INFO] Found 2 vulnerabilities
+2026-05-07 11:27:57,175 [INFO]     (21/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?question_box=...
+2026-05-07 11:27:57,811 [INFO]     (22/30) : http://localhost:7000/xss/reflect/js6_sq_fp?in=...
+2026-05-07 11:27:58,293 [INFO] Found 2 vulnerabilities
+2026-05-07 11:27:58,294 [INFO]     (23/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=...
+2026-05-07 11:27:59,025 [INFO]     (24/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=&page=&question_box=&source=&...
+2026-05-07 11:28:01,774 [INFO]     (25/30) : http://localhost:7000/xss/reflect/js6_sq_fp?page=...
+2026-05-07 11:28:02,731 [INFO]     (26/30) : http://localhost:7000/xss/reflect/js6_sq_fp?question_box=...
+2026-05-07 11:28:03,519 [INFO]     (27/30) : http://localhost:7000/xss/reflect/js6_sq_fp?source=...
+2026-05-07 11:28:04,280 [INFO]     (28/30) : http://localhost:7000/xss/reflect/js6_sq_fp?startover=...
+2026-05-07 11:28:05,078 [INFO]     (29/30) : http://localhost:7000/xss/reflect/js6_sq_fp?y=...
+2026-05-07 11:28:05,996 [INFO]     (30/30) : http://localhost:7000/xss/reflect/js_script_close?in=...
+2026-05-07 11:28:06,493 [INFO] Found 1 vulnerabilities
+2026-05-07 11:28:06,495 [INFO] Method 2: Batch scan remaining injection points
+2026-05-07 11:28:06,495 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test\injectable_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 11:28:06,633 [INFO]      : 1
+2026-05-07 11:28:06,633 [INFO] Known injection points mode total found 112 vulnerabilities
+2026-05-07 11:28:06,634 [INFO]  found 112 vulnerabilities
+2026-05-07 11:28:06,634 [INFO] 
+Trying strategy: 
+2026-05-07 11:28:06,634 [INFO] Using hybrid mode scanning
+2026-05-07 11:28:06,733 [INFO]  found 0 vulnerabilities
+2026-05-07 11:28:06,738 [INFO] False positive detection complete: filtered 82 false positives
+2026-05-07 11:28:06,738 [INFO] URL: 112 -> 30 
+2026-05-07 11:28:06,740 [INFO] Dalfox text report saved: scan_results\test\2_dalfox_url_scan\dalfox_url_report.txt
+2026-05-07 11:28:06,740 [INFO] Dalfox URL scan completed! Best strategy: , found 30 real vulnerabilities
+2026-05-07 11:28:06,741 [INFO] ============================================================
+2026-05-07 11:28:06,741 [INFO] Dalfox File Scan Mode (based on XSStrike generated injection points)
+2026-05-07 11:28:06,742 [INFO] ============================================================
+2026-05-07 11:28:06,742 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\3_dalfox_file_scan\dalfox_file_report.json --format json --timeout 30 --delay 0 --mining-dom --mining-dict --skip-bav --worker 5 --silence
+2026-05-07 11:28:06,743 [INFO] Injection points file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 11:28:06,743 [INFO] Output file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\3_dalfox_file_scan\dalfox_file_report.json
+2026-05-07 11:28:24,740 [INFO] Dalfox return code: 0
+2026-05-07 11:28:24,741 [INFO] Dalfox standard output: [
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Balert%281%29%3B","param":"","payload":"","evidence":"","cwe":"CWE-79","severity":"High","message_str":"Triggered XSS Payload (found dialog in headless)"},
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Cimg%2Fsrc%2Fonerror%3D.1%7Calert%601%60%3E","param":"","payload":"","evidence":"","cwe":"CWE-79...
+2026-05-07 11:28:24,741 [WARNING] Dalfox error output: 2026/05/07 11:28:07 ERROR: could not unmarshal event: json: cannot unmarshal JSON string into Go network.IPAddressSpace within "/resourceIPAddressSpace": unknown IPAddressSpace value: Loopback
+...
+2026-05-07 11:28:24,783 [INFO] Dalfox File scan complete, found 85 potential vulnerabilities
+2026-05-07 11:28:24,784 [INFO] False positive detection complete: filtered 74 false positives
+2026-05-07 11:28:24,784 [INFO] After false positive filtering, 11 real vulnerabilities remain
+2026-05-07 11:28:24,786 [INFO] Dalfox text report saved: scan_results\test\3_dalfox_file_scan\dalfox_file_report.txt
+2026-05-07 11:28:24,788 [INFO] ============================================================
+2026-05-07 11:28:24,788 [INFO] Step 4: Merge and deduplicate results
+2026-05-07 11:28:24,789 [INFO] ============================================================
+2026-05-07 11:28:24,811 [INFO] XSStrike found vulnerabilities: 30
+2026-05-07 11:28:24,830 [INFO] Dalfox found vulnerabilities: 11
+2026-05-07 11:28:24,830 [INFO] Total before deduplication: 41 vulnerabilities
+2026-05-07 11:28:24,830 [INFO] Total after deduplication: 41 unique vulnerabilities
+2026-05-07 11:28:24,831 [INFO] False positive detection complete: filtered 17 false positives
+2026-05-07 11:28:24,832 [INFO] After false positive filtering: 24 real vulnerabilities
+2026-05-07 11:28:24,833 [INFO] Final results saved: scan_results\test\final_xss_results.json
+2026-05-07 11:28:24,833 [INFO] Scan summary saved: scan_results\test\scan_summary.txt
+2026-05-07 11:28:24,833 [INFO] 
+============================================================
+2026-05-07 11:28:24,833 [INFO] Executing intelligent optimization deduplication...
+2026-05-07 11:28:24,833 [INFO] ============================================================
+2026-05-07 11:28:24,834 [INFO] Found 14 independent injection points
+2026-05-07 11:28:24,836 [INFO] Intelligent optimization completed!
+2026-05-07 11:28:24,837 [INFO] Original vulnerability count: 41
+2026-05-07 11:28:24,837 [INFO] After false positive filtering: 24
+2026-05-07 11:28:24,837 [INFO] Optimized injection points: 14
+2026-05-07 11:28:24,837 [INFO] Overall deduplication rate: 65.9%
+2026-05-07 11:28:24,837 [INFO] 
+Severity distribution:
+2026-05-07 11:28:24,837 [INFO]   High: 5 
+2026-05-07 11:28:24,837 [INFO]   Unknown: 9 
+2026-05-07 11:28:24,838 [INFO] 
+Optimized output files:
+2026-05-07 11:28:24,838 [INFO]   Optimized results: scan_results\test\optimized_xss_results.json
+2026-05-07 11:28:24,838 [INFO]   Summary report: scan_results\test\injection_points_summary.txt
+2026-05-07 11:28:24,838 [INFO]   Simplified list: scan_results\test\injection_points_simple.txt
+2026-05-07 11:28:24,838 [INFO] Loaded AI config from ai_config.json
+2026-05-07 11:28:24,839 [INFO] ============================================================
+2026-05-07 11:28:24,839 [INFO] Step 5: AI-powered vulnerability analysis
+2026-05-07 11:28:24,839 [INFO] ============================================================
+2026-05-07 11:28:24,839 [INFO] Using optimized results for AI analysis
+2026-05-07 11:28:24,858 [INFO] Analyzing 14 vulnerabilities with AI (api/gpt-5.5)...
+2026-05-07 11:28:24,858 [INFO] Calling API: https://yunwu.ai/chat/completions (model=gpt-5.5)
+2026-05-07 11:28:27,579 [INFO] HTTP Request: POST https://yunwu.ai/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 11:28:27,616 [INFO] API raw response length: 1133 chars
+2026-05-07 11:28:27,617 [INFO] API raw response preview: <!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" href="https://assets.wlai.vip/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+
+  <!-- 基础 SEO 标签 -->
+  <meta name="description" content="AI聊天 - 与先进的AI助手进行自然流畅的对话。支持多种AI模型，理解上下文，回答复杂问题，助您高效获取信息和解决问题。"" />
+  <meta name="keywords" content="云雾api,API中转站, Gemini中转API, Claude中转API, Anthropic中转API, DeepSeek中转API,Flux中转API, Luma中转A
+2026-05-07 11:28:27,617 [ERROR] Failed to parse AI response as JSON: Expecting value: line 1 column 1 (char 0)
+2026-05-07 11:28:27,618 [ERROR] Raw response (0 chars): 
+2026-05-07 11:28:27,618 [ERROR] AI analysis failed: AI returned invalid JSON: Expecting value: line 1 column 1 (char 0)
+2026-05-07 11:28:27,618 [WARNING] Continuing without AI analysis
+2026-05-07 12:16:48,261 [INFO] Initializing scan task: test_2
+2026-05-07 12:16:48,262 [INFO] Target URL: http://localhost:7000/
+2026-05-07 12:16:48,263 [INFO] Output directory: scan_results\test_2
+2026-05-07 12:16:48,265 [INFO] ============================================================
+2026-05-07 12:16:48,266 [INFO] XSStrike URL Scan Mode
+2026-05-07 12:16:48,266 [INFO] ============================================================
+2026-05-07 12:16:48,266 [INFO] Executing command: C:\ProgramData\miniconda3\python.exe C:\Users\ASUS\Desktop\Xsscaner\XSStrike\xsstrike.py -u http://localhost:7000/ -t 5 -d 0 --console-log-level INFO --crawl -l 2
+2026-05-07 12:16:48,266 [INFO] Working directory: C:\Users\ASUS\Desktop\Xsscaner\XSStrike
+2026-05-07 12:17:40,246 [INFO] URL cleanup complete: 44 valid URLs (original: 48)
+2026-05-07 12:17:40,247 [INFO] XSStrike injection points saved: scan_results\test_2\1_xsstrike_url_scan\injectable_urls.txt
+2026-05-07 12:17:40,247 [INFO] XSStrike URL scan found 44 valid injection points
+2026-05-07 12:17:40,249 [INFO] XSStrike vulnerability findings saved: scan_results\test_2\1_xsstrike_url_scan\vulnerable_findings.json
+2026-05-07 12:17:40,249 [INFO] ============================================================
+2026-05-07 12:17:40,249 [INFO] Dalfox URL Scan Mode (crawler auto-discovery)
+2026-05-07 12:17:40,249 [INFO] ============================================================
+2026-05-07 12:17:40,249 [INFO] 
+Trying strategy: 
+2026-05-07 12:17:40,250 [INFO] Using custom crawler + Dalfox URL scan
+2026-05-07 12:17:40,250 [INFO] Starting crawler to discover URLs, max depth: 2
+2026-05-07 12:17:40,250 [INFO] Crawling (depth 0): http://localhost:7000/
+2026-05-07 12:17:40,282 [INFO] URL filtering complete: 134 -> 91
+2026-05-07 12:17:40,283 [INFO] Crawler complete, discovered 134 URLs, filtered to 50 high-quality URLs
+2026-05-07 12:17:40,284 [INFO] Saved 50 discovered URLs to: scan_results\test_2\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 12:17:40,284 [INFO] Method 1: Individual URL scanning
+2026-05-07 12:17:40,284 [INFO]     (1/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?param=
+2026-05-07 12:17:40,608 [INFO]     (2/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?input=
+2026-05-07 12:17:40,815 [INFO]     (3/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?test=
+2026-05-07 12:17:41,031 [INFO]     (4/20) : http://localhost:7000/xss/dom/domwrite?in=abc?input=
+2026-05-07 12:17:41,751 [INFO] Found 3 vulnerabilities
+2026-05-07 12:17:41,752 [INFO]     (5/20) : http://localhost:7000/xss/dom/domwrite?in=abc?test=
+2026-05-07 12:17:42,414 [INFO] Found 3 vulnerabilities
+2026-05-07 12:17:42,415 [INFO]     (6/20) : http://localhost:7000/xss/dom/domwrite?in=abc?param=
+2026-05-07 12:17:43,069 [INFO] Found 3 vulnerabilities
+2026-05-07 12:17:43,070 [INFO]     (7/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?input=
+2026-05-07 12:17:43,479 [INFO]     (8/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?test=
+2026-05-07 12:17:43,857 [INFO]     (9/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?param=
+2026-05-07 12:17:44,262 [INFO]     (10/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?param=
+2026-05-07 12:17:44,493 [INFO]     (11/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?input=
+2026-05-07 12:17:44,708 [INFO]     (12/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?test=
+2026-05-07 12:17:44,966 [INFO]     (13/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?test=
+2026-05-07 12:17:45,183 [INFO]     (14/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?param=
+2026-05-07 12:17:45,399 [INFO]     (15/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?input=
+2026-05-07 12:17:45,604 [INFO]     (16/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz
+2026-05-07 12:17:45,813 [INFO]     (17/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?in=
+2026-05-07 12:17:46,029 [INFO]     (18/20) : http://localhost:7000/xss/dom/domwrite?in=abc
+2026-05-07 12:17:46,690 [INFO] Found 3 vulnerabilities
+2026-05-07 12:17:46,691 [INFO]     (19/20) : http://localhost:7000/xss/dom/domwrite?param=
+2026-05-07 12:17:47,414 [INFO] Found 3 vulnerabilities
+2026-05-07 12:17:47,414 [INFO]     (20/20) : http://localhost:7000/xss/dom/domwrite_hash?param=
+2026-05-07 12:17:48,042 [INFO] Method 2: Batch file scanning
+2026-05-07 12:17:48,042 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test_2\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_2\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 12:18:03,521 [INFO]      : 0
+2026-05-07 12:18:03,537 [INFO] Crawler mode total found 100 vulnerabilities
+2026-05-07 12:18:03,537 [INFO]  found 100 vulnerabilities
+2026-05-07 12:18:03,537 [INFO] 
+Trying strategy: 
+2026-05-07 12:18:03,538 [INFO] Using XSStrike discovered injection points
+2026-05-07 12:18:03,540 [INFO] Found 44 XSStrike injection points
+2026-05-07 12:18:03,540 [INFO] Method 1: Individual injection point precise scanning
+2026-05-07 12:18:03,541 [INFO]     (1/30) : http://localhost:7000/xss/dom/domwrite?in=...
+2026-05-07 12:18:04,209 [INFO] Found 3 vulnerabilities
+2026-05-07 12:18:04,210 [INFO]     (2/30) : http://localhost:7000/xss/reflect/backslash1?in=...
+2026-05-07 12:18:04,612 [INFO]     (3/30) : http://localhost:7000/xss/reflect/basic?in=...
+2026-05-07 12:18:05,007 [INFO] Found 3 vulnerabilities
+2026-05-07 12:18:05,008 [INFO]     (4/30) : http://localhost:7000/xss/reflect/basic_in_tag?in=...
+2026-05-07 12:18:05,379 [INFO] Found 1 vulnerabilities
+2026-05-07 12:18:05,380 [INFO]     (5/30) : http://localhost:7000/xss/reflect/doubq1?in=...
+2026-05-07 12:18:05,766 [INFO] Found 1 vulnerabilities
+2026-05-07 12:18:05,767 [INFO]     (6/30) : http://localhost:7000/xss/reflect/enc2?in=...
+2026-05-07 12:18:06,136 [INFO] Found 2 vulnerabilities
+2026-05-07 12:18:06,137 [INFO]     (7/30) : http://localhost:7000/xss/reflect/enc2_fp?in=...
+2026-05-07 12:18:06,532 [INFO] Found 1 vulnerabilities
+2026-05-07 12:18:06,533 [INFO]     (8/30) : http://localhost:7000/xss/reflect/full1?in=...
+2026-05-07 12:18:06,941 [INFO] Found 3 vulnerabilities
+2026-05-07 12:18:06,942 [INFO]     (9/30) : http://localhost:7000/xss/reflect/full_cookies1?in=...
+2026-05-07 12:18:07,178 [INFO]     (10/30) : http://localhost:7000/xss/reflect/full_headers1?in=...
+2026-05-07 12:18:07,399 [INFO]     (11/30) : http://localhost:7000/xss/reflect/full_useragent1?in=...
+2026-05-07 12:18:07,610 [INFO]     (12/30) : http://localhost:7000/xss/reflect/js3?in=...
+2026-05-07 12:18:07,992 [INFO]     (13/30) : http://localhost:7000/xss/reflect/js3_fp?in=...
+2026-05-07 12:18:08,389 [INFO] Found 1 vulnerabilities
+2026-05-07 12:18:08,390 [INFO]     (14/30) : http://localhost:7000/xss/reflect/js3_notags?in=...
+2026-05-07 12:18:08,772 [INFO]     (15/30) : http://localhost:7000/xss/reflect/js3_notags_fp?in=...
+2026-05-07 12:18:09,158 [INFO] Found 1 vulnerabilities
+2026-05-07 12:18:09,158 [INFO]     (16/30) : http://localhost:7000/xss/reflect/js3_search_fp?in=...
+2026-05-07 12:18:11,038 [INFO] Found 1 vulnerabilities
+2026-05-07 12:18:11,039 [INFO]     (17/30) : http://localhost:7000/xss/reflect/js4_dq?in=...
+2026-05-07 12:18:11,438 [INFO] Found 1 vulnerabilities
+2026-05-07 12:18:11,439 [INFO]     (18/30) : http://localhost:7000/xss/reflect/js4_dq_fp?in=...
+2026-05-07 12:18:11,855 [INFO] Found 2 vulnerabilities
+2026-05-07 12:18:11,855 [INFO]     (19/30) : http://localhost:7000/xss/reflect/js6_sq?in=...
+2026-05-07 12:18:12,257 [INFO] Found 1 vulnerabilities
+2026-05-07 12:18:12,258 [INFO]     (20/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?in=...
+2026-05-07 12:18:12,665 [INFO] Found 2 vulnerabilities
+2026-05-07 12:18:12,666 [INFO]     (21/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?question_box=...
+2026-05-07 12:18:13,369 [INFO]     (22/30) : http://localhost:7000/xss/reflect/js6_sq_fp?in=...
+2026-05-07 12:18:13,860 [INFO] Found 2 vulnerabilities
+2026-05-07 12:18:13,860 [INFO]     (23/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=...
+2026-05-07 12:18:14,584 [INFO]     (24/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=&page=&question_box=&source=&...
+2026-05-07 12:18:17,656 [INFO]     (25/30) : http://localhost:7000/xss/reflect/js6_sq_fp?page=...
+2026-05-07 12:18:18,753 [INFO]     (26/30) : http://localhost:7000/xss/reflect/js6_sq_fp?question_box=...
+2026-05-07 12:18:19,583 [INFO]     (27/30) : http://localhost:7000/xss/reflect/js6_sq_fp?source=...
+2026-05-07 12:18:20,376 [INFO]     (28/30) : http://localhost:7000/xss/reflect/js6_sq_fp?startover=...
+2026-05-07 12:18:21,276 [INFO]     (29/30) : http://localhost:7000/xss/reflect/js6_sq_fp?y=...
+2026-05-07 12:18:22,201 [INFO]     (30/30) : http://localhost:7000/xss/reflect/js_script_close?in=...
+2026-05-07 12:18:22,750 [INFO] Found 6 vulnerabilities
+2026-05-07 12:18:22,751 [INFO] Method 2: Batch scan remaining injection points
+2026-05-07 12:18:22,751 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test_2\injectable_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_2\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 12:18:22,861 [INFO]      : 1
+2026-05-07 12:18:22,862 [INFO] Known injection points mode total found 116 vulnerabilities
+2026-05-07 12:18:22,863 [INFO]  found 116 vulnerabilities
+2026-05-07 12:18:22,863 [INFO] 
+Trying strategy: 
+2026-05-07 12:18:22,863 [INFO] Using hybrid mode scanning
+2026-05-07 12:18:22,967 [INFO]  found 0 vulnerabilities
+2026-05-07 12:18:22,969 [INFO] False positive detection complete: filtered 82 false positives
+2026-05-07 12:18:22,969 [INFO] URL: 116 -> 34 
+2026-05-07 12:18:22,972 [INFO] Dalfox text report saved: scan_results\test_2\2_dalfox_url_scan\dalfox_url_report.txt
+2026-05-07 12:18:22,972 [INFO] Dalfox URL scan completed! Best strategy: , found 34 real vulnerabilities
+2026-05-07 12:18:22,973 [INFO] ============================================================
+2026-05-07 12:18:22,973 [INFO] Dalfox File Scan Mode (based on XSStrike generated injection points)
+2026-05-07 12:18:22,974 [INFO] ============================================================
+2026-05-07 12:18:22,974 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_2\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_2\3_dalfox_file_scan\dalfox_file_report.json --format json --timeout 30 --delay 0 --mining-dom --mining-dict --skip-bav --worker 5 --silence
+2026-05-07 12:18:22,974 [INFO] Injection points file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_2\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 12:18:22,974 [INFO] Output file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_2\3_dalfox_file_scan\dalfox_file_report.json
+2026-05-07 12:18:40,576 [INFO] Dalfox return code: 0
+2026-05-07 12:18:40,576 [INFO] Dalfox standard output: [
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Balert%281%29%3B","param":"","payload":"","evidence":"","cwe":"CWE-79","severity":"High","message_str":"Triggered XSS Payload (found dialog in headless)"},
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Cimg%2Fsrc%2Fonerror%3D.1%7Calert%601%60%3E","param":"","payload":"","evidence":"","cwe":"CWE-79...
+2026-05-07 12:18:40,577 [WARNING] Dalfox error output: 2026/05/07 12:18:23 ERROR: could not unmarshal event: json: cannot unmarshal JSON string into Go network.IPAddressSpace within "/resourceIPAddressSpace": unknown IPAddressSpace value: Loopback
+...
+2026-05-07 12:18:40,618 [INFO] Dalfox File scan complete, found 81 potential vulnerabilities
+2026-05-07 12:18:40,619 [INFO] False positive detection complete: filtered 74 false positives
+2026-05-07 12:18:40,619 [INFO] After false positive filtering, 7 real vulnerabilities remain
+2026-05-07 12:18:40,619 [INFO] Dalfox text report saved: scan_results\test_2\3_dalfox_file_scan\dalfox_file_report.txt
+2026-05-07 12:18:40,622 [INFO] ============================================================
+2026-05-07 12:18:40,622 [INFO] Step 4: Merge and deduplicate results
+2026-05-07 12:18:40,622 [INFO] ============================================================
+2026-05-07 12:18:40,648 [INFO] XSStrike found vulnerabilities: 30
+2026-05-07 12:18:40,667 [INFO] Dalfox found vulnerabilities: 7
+2026-05-07 12:18:40,668 [INFO] Total before deduplication: 37 vulnerabilities
+2026-05-07 12:18:40,668 [INFO] Total after deduplication: 37 unique vulnerabilities
+2026-05-07 12:18:40,671 [INFO] False positive detection complete: filtered 21 false positives
+2026-05-07 12:18:40,671 [INFO] After false positive filtering: 16 real vulnerabilities
+2026-05-07 12:18:40,673 [INFO] Final results saved: scan_results\test_2\final_xss_results.json
+2026-05-07 12:18:40,674 [INFO] Scan summary saved: scan_results\test_2\scan_summary.txt
+2026-05-07 12:18:40,674 [INFO] 
+============================================================
+2026-05-07 12:18:40,675 [INFO] Executing intelligent optimization deduplication...
+2026-05-07 12:18:40,675 [INFO] ============================================================
+2026-05-07 12:18:40,675 [INFO] Found 12 independent injection points
+2026-05-07 12:18:40,678 [INFO] Intelligent optimization completed!
+2026-05-07 12:18:40,679 [INFO] Original vulnerability count: 37
+2026-05-07 12:18:40,679 [INFO] After false positive filtering: 16
+2026-05-07 12:18:40,679 [INFO] Optimized injection points: 12
+2026-05-07 12:18:40,680 [INFO] Overall deduplication rate: 67.6%
+2026-05-07 12:18:40,680 [INFO] 
+Severity distribution:
+2026-05-07 12:18:40,680 [INFO]   High: 5 
+2026-05-07 12:18:40,680 [INFO]   Unknown: 7 
+2026-05-07 12:18:40,680 [INFO] 
+Optimized output files:
+2026-05-07 12:18:40,681 [INFO]   Optimized results: scan_results\test_2\optimized_xss_results.json
+2026-05-07 12:18:40,681 [INFO]   Summary report: scan_results\test_2\injection_points_summary.txt
+2026-05-07 12:18:40,681 [INFO]   Simplified list: scan_results\test_2\injection_points_simple.txt
+2026-05-07 12:18:40,682 [INFO] Loaded AI config from ai_config.json
+2026-05-07 12:18:40,683 [INFO] ============================================================
+2026-05-07 12:18:40,683 [INFO] Step 5: AI-powered vulnerability analysis
+2026-05-07 12:18:40,684 [INFO] ============================================================
+2026-05-07 12:18:40,684 [INFO] Using optimized results for AI analysis
+2026-05-07 12:18:40,700 [INFO] Analyzing 12 vulnerabilities with AI (api/gpt-5.5)...
+2026-05-07 12:18:40,701 [INFO] Calling API: https://yunwu.ai/v1/chat/completions (model=gpt-5.5)
+2026-05-07 12:19:04,120 [INFO] HTTP Request: POST https://yunwu.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 12:19:04,120 [INFO] API raw response length: 575 chars
+2026-05-07 12:19:04,121 [INFO] API raw response preview: {"id":"chatcmpl-DckU66sKLZDOIbNjInC8oyOVN4krK","object":"chat.completion","created":1778127522,"model":"gpt-5.5","choices":[{"index":0,"message":{"role":"assistant","content":"","refusal":null,"annotations":[]},"logprobs":null,"finish_reason":"length"}],"usage":{"prompt_tokens":1680,"completion_tokens":1024,"total_tokens":2704,"prompt_tokens_details":{"cached_tokens":0,"audio_tokens":0},"completion_tokens_details":{"reasoning_tokens":1024,"audio_tokens":0,"accepted_prediction_tokens":0,"rejected
+2026-05-07 12:19:04,121 [INFO] API response keys: ['id', 'object', 'created', 'model', 'choices', 'usage', 'system_fingerprint', 'service_tier']
+2026-05-07 12:19:04,121 [INFO] Choice[0] keys: ['index', 'message', 'logprobs', 'finish_reason']
+2026-05-07 12:19:04,121 [INFO] message.content type=str, len=0
+2026-05-07 12:19:04,121 [ERROR] Cannot extract content from API response: {"id": "chatcmpl-DckU66sKLZDOIbNjInC8oyOVN4krK", "object": "chat.completion", "created": 1778127522, "model": "gpt-5.5", "choices": [{"index": 0, "message": {"role": "assistant", "content": "", "refusal": null, "annotations": []}, "logprobs": null, "finish_reason": "length"}], "usage": {"prompt_tokens": 1680, "completion_tokens": 1024, "total_tokens": 2704, "prompt_tokens_details": {"cached_tokens": 0, "audio_tokens": 0}, "completion_tokens_details": {"reasoning_tokens": 1024, "audio_tokens": 0, "accepted_prediction_tokens": 0, "rejected_prediction_tokens": 0}}, "system_fingerprint": null, "service_tier": "default"}
+2026-05-07 12:19:04,122 [ERROR] AI response error: Cannot extract content from API response, keys: ['id', 'object', 'created', 'model', 'choices', 'usage', 'system_fingerprint', 'service_tier']
+2026-05-07 12:19:04,122 [ERROR] Raw response (0 chars): 
+2026-05-07 12:19:04,122 [ERROR] AI analysis failed: AI response error: Cannot extract content from API response, keys: ['id', 'object', 'created', 'model', 'choices', 'usage', 'system_fingerprint', 'service_tier']
+2026-05-07 12:19:04,122 [WARNING] Continuing without AI analysis
+2026-05-07 12:21:21,491 [INFO] Initializing scan task: test_3
+2026-05-07 12:21:21,492 [INFO] Target URL: http://localhost:7000/
+2026-05-07 12:21:21,492 [INFO] Output directory: scan_results\test_3
+2026-05-07 12:21:21,493 [INFO] ============================================================
+2026-05-07 12:21:21,493 [INFO] XSStrike URL Scan Mode
+2026-05-07 12:21:21,493 [INFO] ============================================================
+2026-05-07 12:21:21,494 [INFO] Executing command: C:\ProgramData\miniconda3\python.exe C:\Users\ASUS\Desktop\Xsscaner\XSStrike\xsstrike.py -u http://localhost:7000/ -t 5 -d 0 --console-log-level INFO --crawl -l 2
+2026-05-07 12:21:21,494 [INFO] Working directory: C:\Users\ASUS\Desktop\Xsscaner\XSStrike
+2026-05-07 12:22:26,604 [INFO] URL cleanup complete: 44 valid URLs (original: 48)
+2026-05-07 12:22:26,605 [INFO] XSStrike injection points saved: scan_results\test_3\1_xsstrike_url_scan\injectable_urls.txt
+2026-05-07 12:22:26,606 [INFO] XSStrike URL scan found 44 valid injection points
+2026-05-07 12:22:26,607 [INFO] XSStrike vulnerability findings saved: scan_results\test_3\1_xsstrike_url_scan\vulnerable_findings.json
+2026-05-07 12:22:26,608 [INFO] ============================================================
+2026-05-07 12:22:26,608 [INFO] Dalfox URL Scan Mode (crawler auto-discovery)
+2026-05-07 12:22:26,608 [INFO] ============================================================
+2026-05-07 12:22:26,608 [INFO] 
+Trying strategy: 
+2026-05-07 12:22:26,609 [INFO] Using custom crawler + Dalfox URL scan
+2026-05-07 12:22:26,609 [INFO] Starting crawler to discover URLs, max depth: 2
+2026-05-07 12:22:26,609 [INFO] Crawling (depth 0): http://localhost:7000/
+2026-05-07 12:22:26,644 [INFO] URL filtering complete: 134 -> 91
+2026-05-07 12:22:26,645 [INFO] Crawler complete, discovered 134 URLs, filtered to 50 high-quality URLs
+2026-05-07 12:22:26,646 [INFO] Saved 50 discovered URLs to: scan_results\test_3\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 12:22:26,646 [INFO] Method 1: Individual URL scanning
+2026-05-07 12:22:26,647 [INFO]     (1/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?param=
+2026-05-07 12:22:26,949 [INFO]     (2/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?input=
+2026-05-07 12:22:27,163 [INFO]     (3/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?test=
+2026-05-07 12:22:27,377 [INFO]     (4/20) : http://localhost:7000/xss/dom/domwrite?in=abc?input=
+2026-05-07 12:22:28,139 [INFO] Found 3 vulnerabilities
+2026-05-07 12:22:28,140 [INFO]     (5/20) : http://localhost:7000/xss/dom/domwrite?in=abc?test=
+2026-05-07 12:22:28,894 [INFO] Found 3 vulnerabilities
+2026-05-07 12:22:28,895 [INFO]     (6/20) : http://localhost:7000/xss/dom/domwrite?in=abc?param=
+2026-05-07 12:22:29,598 [INFO] Found 3 vulnerabilities
+2026-05-07 12:22:29,599 [INFO]     (7/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?input=
+2026-05-07 12:22:30,015 [INFO]     (8/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?test=
+2026-05-07 12:22:30,389 [INFO]     (9/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?param=
+2026-05-07 12:22:30,778 [INFO]     (10/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?param=
+2026-05-07 12:22:30,995 [INFO]     (11/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?input=
+2026-05-07 12:22:31,226 [INFO]     (12/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?test=
+2026-05-07 12:22:31,450 [INFO]     (13/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?test=
+2026-05-07 12:22:31,667 [INFO]     (14/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?param=
+2026-05-07 12:22:31,906 [INFO]     (15/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?input=
+2026-05-07 12:22:32,129 [INFO]     (16/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz
+2026-05-07 12:22:32,341 [INFO]     (17/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?in=
+2026-05-07 12:22:32,555 [INFO]     (18/20) : http://localhost:7000/xss/dom/domwrite?in=abc
+2026-05-07 12:22:33,262 [INFO] Found 3 vulnerabilities
+2026-05-07 12:22:33,264 [INFO]     (19/20) : http://localhost:7000/xss/dom/domwrite?param=
+2026-05-07 12:22:33,962 [INFO] Found 3 vulnerabilities
+2026-05-07 12:22:33,970 [INFO]     (20/20) : http://localhost:7000/xss/dom/domwrite_hash?param=
+2026-05-07 12:22:34,656 [INFO] Method 2: Batch file scanning
+2026-05-07 12:22:34,656 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test_3\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_3\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 12:22:51,095 [INFO]      : 0
+2026-05-07 12:22:51,140 [INFO] Crawler mode total found 95 vulnerabilities
+2026-05-07 12:22:51,141 [INFO]  found 95 vulnerabilities
+2026-05-07 12:22:51,141 [INFO] 
+Trying strategy: 
+2026-05-07 12:22:51,141 [INFO] Using XSStrike discovered injection points
+2026-05-07 12:22:51,142 [INFO] Found 44 XSStrike injection points
+2026-05-07 12:22:51,143 [INFO] Method 1: Individual injection point precise scanning
+2026-05-07 12:22:51,143 [INFO]     (1/30) : http://localhost:7000/xss/dom/domwrite?in=...
+2026-05-07 12:22:51,854 [INFO] Found 3 vulnerabilities
+2026-05-07 12:22:51,855 [INFO]     (2/30) : http://localhost:7000/xss/reflect/backslash1?in=...
+2026-05-07 12:22:52,276 [INFO]     (3/30) : http://localhost:7000/xss/reflect/basic?in=...
+2026-05-07 12:22:52,725 [INFO] Found 3 vulnerabilities
+2026-05-07 12:22:52,726 [INFO]     (4/30) : http://localhost:7000/xss/reflect/basic_in_tag?in=...
+2026-05-07 12:22:53,117 [INFO] Found 3 vulnerabilities
+2026-05-07 12:22:53,118 [INFO]     (5/30) : http://localhost:7000/xss/reflect/doubq1?in=...
+2026-05-07 12:22:53,539 [INFO] Found 6 vulnerabilities
+2026-05-07 12:22:53,540 [INFO]     (6/30) : http://localhost:7000/xss/reflect/enc2?in=...
+2026-05-07 12:22:53,949 [INFO] Found 2 vulnerabilities
+2026-05-07 12:22:53,950 [INFO]     (7/30) : http://localhost:7000/xss/reflect/enc2_fp?in=...
+2026-05-07 12:22:54,361 [INFO] Found 1 vulnerabilities
+2026-05-07 12:22:54,362 [INFO]     (8/30) : http://localhost:7000/xss/reflect/full1?in=...
+2026-05-07 12:22:54,751 [INFO] Found 3 vulnerabilities
+2026-05-07 12:22:54,752 [INFO]     (9/30) : http://localhost:7000/xss/reflect/full_cookies1?in=...
+2026-05-07 12:22:54,989 [INFO]     (10/30) : http://localhost:7000/xss/reflect/full_headers1?in=...
+2026-05-07 12:22:55,216 [INFO]     (11/30) : http://localhost:7000/xss/reflect/full_useragent1?in=...
+2026-05-07 12:22:55,469 [INFO]     (12/30) : http://localhost:7000/xss/reflect/js3?in=...
+2026-05-07 12:22:55,853 [INFO]     (13/30) : http://localhost:7000/xss/reflect/js3_fp?in=...
+2026-05-07 12:22:56,228 [INFO] Found 1 vulnerabilities
+2026-05-07 12:22:56,229 [INFO]     (14/30) : http://localhost:7000/xss/reflect/js3_notags?in=...
+2026-05-07 12:22:56,634 [INFO]     (15/30) : http://localhost:7000/xss/reflect/js3_notags_fp?in=...
+2026-05-07 12:22:57,047 [INFO] Found 1 vulnerabilities
+2026-05-07 12:22:57,048 [INFO]     (16/30) : http://localhost:7000/xss/reflect/js3_search_fp?in=...
+2026-05-07 12:22:58,979 [INFO] Found 1 vulnerabilities
+2026-05-07 12:22:58,980 [INFO]     (17/30) : http://localhost:7000/xss/reflect/js4_dq?in=...
+2026-05-07 12:22:59,413 [INFO] Found 1 vulnerabilities
+2026-05-07 12:22:59,414 [INFO]     (18/30) : http://localhost:7000/xss/reflect/js4_dq_fp?in=...
+2026-05-07 12:22:59,843 [INFO] Found 2 vulnerabilities
+2026-05-07 12:22:59,843 [INFO]     (19/30) : http://localhost:7000/xss/reflect/js6_sq?in=...
+2026-05-07 12:23:00,293 [INFO] Found 1 vulnerabilities
+2026-05-07 12:23:00,294 [INFO]     (20/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?in=...
+2026-05-07 12:23:00,756 [INFO] Found 2 vulnerabilities
+2026-05-07 12:23:00,757 [INFO]     (21/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?question_box=...
+2026-05-07 12:23:01,508 [INFO]     (22/30) : http://localhost:7000/xss/reflect/js6_sq_fp?in=...
+2026-05-07 12:23:02,011 [INFO] Found 2 vulnerabilities
+2026-05-07 12:23:02,012 [INFO]     (23/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=...
+2026-05-07 12:23:02,892 [INFO]     (24/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=&page=&question_box=&source=&...
+2026-05-07 12:23:05,979 [INFO]     (25/30) : http://localhost:7000/xss/reflect/js6_sq_fp?page=...
+2026-05-07 12:23:07,172 [INFO]     (26/30) : http://localhost:7000/xss/reflect/js6_sq_fp?question_box=...
+2026-05-07 12:23:08,184 [INFO]     (27/30) : http://localhost:7000/xss/reflect/js6_sq_fp?source=...
+2026-05-07 12:23:09,054 [INFO]     (28/30) : http://localhost:7000/xss/reflect/js6_sq_fp?startover=...
+2026-05-07 12:23:09,904 [INFO]     (29/30) : http://localhost:7000/xss/reflect/js6_sq_fp?y=...
+2026-05-07 12:23:10,788 [INFO]     (30/30) : http://localhost:7000/xss/reflect/js_script_close?in=...
+2026-05-07 12:23:11,307 [INFO] Found 1 vulnerabilities
+2026-05-07 12:23:11,308 [INFO] Method 2: Batch scan remaining injection points
+2026-05-07 12:23:11,308 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test_3\injectable_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_3\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 12:23:11,416 [INFO]      : 1
+2026-05-07 12:23:11,418 [INFO] Known injection points mode total found 113 vulnerabilities
+2026-05-07 12:23:11,418 [INFO]  found 113 vulnerabilities
+2026-05-07 12:23:11,418 [INFO] 
+Trying strategy: 
+2026-05-07 12:23:11,418 [INFO] Using hybrid mode scanning
+2026-05-07 12:23:11,527 [INFO]  found 0 vulnerabilities
+2026-05-07 12:23:11,540 [INFO] False positive detection complete: filtered 82 false positives
+2026-05-07 12:23:11,540 [INFO] URL: 113 -> 31 
+2026-05-07 12:23:11,543 [INFO] Dalfox text report saved: scan_results\test_3\2_dalfox_url_scan\dalfox_url_report.txt
+2026-05-07 12:23:11,543 [INFO] Dalfox URL scan completed! Best strategy: , found 31 real vulnerabilities
+2026-05-07 12:23:11,544 [INFO] ============================================================
+2026-05-07 12:23:11,544 [INFO] Dalfox File Scan Mode (based on XSStrike generated injection points)
+2026-05-07 12:23:11,544 [INFO] ============================================================
+2026-05-07 12:23:11,545 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_3\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_3\3_dalfox_file_scan\dalfox_file_report.json --format json --timeout 30 --delay 0 --mining-dom --mining-dict --skip-bav --worker 5 --silence
+2026-05-07 12:23:11,545 [INFO] Injection points file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_3\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 12:23:11,546 [INFO] Output file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test_3\3_dalfox_file_scan\dalfox_file_report.json
+2026-05-07 12:23:26,786 [INFO] Dalfox return code: 0
+2026-05-07 12:23:26,786 [INFO] Dalfox standard output: [
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Balert%281%29%3B","param":"","payload":"","evidence":"","cwe":"CWE-79","severity":"High","message_str":"Triggered XSS Payload (found dialog in headless)"},
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Cimg%2Fsrc%2Fonerror%3D.1%7Calert%601%60%3E","param":"","payload":"","evidence":"","cwe":"CWE-79...
+2026-05-07 12:23:26,787 [WARNING] Dalfox error output: 2026/05/07 12:23:12 ERROR: could not unmarshal event: json: cannot unmarshal JSON string into Go network.IPAddressSpace within "/resourceIPAddressSpace": unknown IPAddressSpace value: Loopback
+...
+2026-05-07 12:23:26,807 [INFO] Dalfox File scan complete, found 83 potential vulnerabilities
+2026-05-07 12:23:26,807 [INFO] False positive detection complete: filtered 74 false positives
+2026-05-07 12:23:26,807 [INFO] After false positive filtering, 9 real vulnerabilities remain
+2026-05-07 12:23:26,809 [INFO] Dalfox text report saved: scan_results\test_3\3_dalfox_file_scan\dalfox_file_report.txt
+2026-05-07 12:23:26,811 [INFO] ============================================================
+2026-05-07 12:23:26,811 [INFO] Step 4: Merge and deduplicate results
+2026-05-07 12:23:26,811 [INFO] ============================================================
+2026-05-07 12:23:26,837 [INFO] XSStrike found vulnerabilities: 30
+2026-05-07 12:23:26,853 [INFO] Dalfox found vulnerabilities: 9
+2026-05-07 12:23:26,853 [INFO] Total before deduplication: 39 vulnerabilities
+2026-05-07 12:23:26,853 [INFO] Total after deduplication: 39 unique vulnerabilities
+2026-05-07 12:23:26,854 [INFO] False positive detection complete: filtered 17 false positives
+2026-05-07 12:23:26,855 [INFO] After false positive filtering: 22 real vulnerabilities
+2026-05-07 12:23:26,856 [INFO] Final results saved: scan_results\test_3\final_xss_results.json
+2026-05-07 12:23:26,856 [INFO] Scan summary saved: scan_results\test_3\scan_summary.txt
+2026-05-07 12:23:26,857 [INFO] 
+============================================================
+2026-05-07 12:23:26,857 [INFO] Executing intelligent optimization deduplication...
+2026-05-07 12:23:26,857 [INFO] ============================================================
+2026-05-07 12:23:26,857 [INFO] Found 15 independent injection points
+2026-05-07 12:23:26,860 [INFO] Intelligent optimization completed!
+2026-05-07 12:23:26,861 [INFO] Original vulnerability count: 39
+2026-05-07 12:23:26,861 [INFO] After false positive filtering: 22
+2026-05-07 12:23:26,861 [INFO] Optimized injection points: 15
+2026-05-07 12:23:26,861 [INFO] Overall deduplication rate: 61.5%
+2026-05-07 12:23:26,861 [INFO] 
+Severity distribution:
+2026-05-07 12:23:26,861 [INFO]   High: 5 
+2026-05-07 12:23:26,861 [INFO]   Unknown: 10 
+2026-05-07 12:23:26,861 [INFO] 
+Optimized output files:
+2026-05-07 12:23:26,861 [INFO]   Optimized results: scan_results\test_3\optimized_xss_results.json
+2026-05-07 12:23:26,862 [INFO]   Summary report: scan_results\test_3\injection_points_summary.txt
+2026-05-07 12:23:26,862 [INFO]   Simplified list: scan_results\test_3\injection_points_simple.txt
+2026-05-07 12:23:26,863 [INFO] Loaded AI config from ai_config.json
+2026-05-07 12:23:26,864 [INFO] ============================================================
+2026-05-07 12:23:26,864 [INFO] Step 5: AI-powered vulnerability analysis
+2026-05-07 12:23:26,864 [INFO] ============================================================
+2026-05-07 12:23:26,864 [INFO] Using optimized results for AI analysis
+2026-05-07 12:23:26,883 [INFO] Analyzing 15 vulnerabilities with AI (api/gpt-5.5)...
+2026-05-07 12:23:26,883 [INFO] Calling API: https://yunwu.ai/v1/chat/completions (model=gpt-5.5)
+2026-05-07 12:24:21,978 [INFO] HTTP Request: POST https://yunwu.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 12:24:21,981 [INFO] API raw response length: 8138 chars
+2026-05-07 12:24:21,981 [INFO] API raw response preview: {"id":"chatcmpl-DckYjZiuti719IUU1kvu4lOlCnXyz","object":"chat.completion","created":1778127809,"model":"gpt-5.5","choices":[{"index":0,"message":{"role":"assistant","content":"{\n  \"results\": [\n    {\n      \"index\": 0,\n      \"explanation\": \"反射型XSS。参数in的输入被反射到HTML响应中，payload构造了带有onmouseover事件处理器的标签，用户鼠标悬停时可触发confirm()执行。\",\n      \"is_false_positive\": false,\n      \"fp_confidence\": 2,\n      \"false_positive_reason\": \"URL路径为reflect且XSStrike给出高置信度payload，payload具备可执行事件属性，符合反射型XSS特征；
+2026-05-07 12:24:21,982 [INFO] API response keys: ['id', 'object', 'created', 'model', 'choices', 'usage', 'system_fingerprint', 'service_tier']
+2026-05-07 12:24:21,982 [INFO] Choice[0] keys: ['index', 'message', 'logprobs', 'finish_reason']
+2026-05-07 12:24:21,982 [INFO] message.content type=str, len=7023
+2026-05-07 12:24:21,984 [INFO] AI response received (7023 chars)
+2026-05-07 12:24:21,987 [INFO] AI analysis completed: 15 vulnerabilities analyzed
+2026-05-07 12:24:21,988 [INFO] AI results saved: scan_results\test_3\ai_analysis_results.json
+2026-05-07 12:24:21,988 [INFO] AI report saved: scan_results\test_3\ai_report.txt
+2026-05-07 12:43:58,232 [INFO] Loaded AI config from ai_config.json
+2026-05-07 12:44:02,213 [INFO] Loaded AI config from ai_config.json
+2026-05-07 12:44:56,812 [INFO] Initializing scan task: test
+2026-05-07 12:44:56,813 [INFO] Target URL: http://localhost:7000/
+2026-05-07 12:44:56,813 [INFO] Output directory: scan_results\test
+2026-05-07 12:44:56,814 [INFO] ============================================================
+2026-05-07 12:44:56,814 [INFO] XSStrike URL Scan Mode
+2026-05-07 12:44:56,814 [INFO] ============================================================
+2026-05-07 12:44:56,815 [INFO] Executing command: C:\ProgramData\miniconda3\python.exe C:\Users\ASUS\Desktop\Xsscaner\XSStrike\xsstrike.py -u http://localhost:7000/ -t 5 -d 0 --console-log-level INFO --crawl -l 2
+2026-05-07 12:44:56,815 [INFO] Working directory: C:\Users\ASUS\Desktop\Xsscaner\XSStrike
+2026-05-07 12:45:58,975 [INFO] URL cleanup complete: 44 valid URLs (original: 48)
+2026-05-07 12:45:58,976 [INFO] XSStrike injection points saved: scan_results\test\1_xsstrike_url_scan\injectable_urls.txt
+2026-05-07 12:45:58,977 [INFO] XSStrike URL scan found 44 valid injection points
+2026-05-07 12:45:58,979 [INFO] XSStrike vulnerability findings saved: scan_results\test\1_xsstrike_url_scan\vulnerable_findings.json
+2026-05-07 12:45:58,980 [INFO] ============================================================
+2026-05-07 12:45:58,980 [INFO] Dalfox URL Scan Mode (crawler auto-discovery)
+2026-05-07 12:45:58,980 [INFO] ============================================================
+2026-05-07 12:45:58,981 [INFO] 
+Trying strategy: 
+2026-05-07 12:45:58,981 [INFO] Using custom crawler + Dalfox URL scan
+2026-05-07 12:45:58,981 [INFO] Starting crawler to discover URLs, max depth: 2
+2026-05-07 12:45:58,981 [INFO] Crawling (depth 0): http://localhost:7000/
+2026-05-07 12:45:59,029 [INFO] URL filtering complete: 134 -> 91
+2026-05-07 12:45:59,030 [INFO] Crawler complete, discovered 134 URLs, filtered to 50 high-quality URLs
+2026-05-07 12:45:59,031 [INFO] Saved 50 discovered URLs to: scan_results\test\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 12:45:59,031 [INFO] Method 1: Individual URL scanning
+2026-05-07 12:45:59,031 [INFO]     (1/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?test=
+2026-05-07 12:45:59,410 [INFO]     (2/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?input=
+2026-05-07 12:45:59,620 [INFO]     (3/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?param=
+2026-05-07 12:45:59,827 [INFO]     (4/20) : http://localhost:7000/xss/dom/domwrite?in=abc?input=
+2026-05-07 12:46:00,699 [INFO] Found 3 vulnerabilities
+2026-05-07 12:46:00,699 [INFO]     (5/20) : http://localhost:7000/xss/dom/domwrite?in=abc?param=
+2026-05-07 12:46:01,559 [INFO] Found 3 vulnerabilities
+2026-05-07 12:46:01,560 [INFO]     (6/20) : http://localhost:7000/xss/dom/domwrite?in=abc?test=
+2026-05-07 12:46:02,493 [INFO] Found 3 vulnerabilities
+2026-05-07 12:46:02,494 [INFO]     (7/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?input=
+2026-05-07 12:46:02,763 [INFO]     (8/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?test=
+2026-05-07 12:46:02,989 [INFO]     (9/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?param=
+2026-05-07 12:46:03,214 [INFO]     (10/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?input=
+2026-05-07 12:46:03,431 [INFO]     (11/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?test=
+2026-05-07 12:46:03,649 [INFO]     (12/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?param=
+2026-05-07 12:46:03,869 [INFO]     (13/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?test=
+2026-05-07 12:46:04,279 [INFO]     (14/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?param=
+2026-05-07 12:46:04,724 [INFO]     (15/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?input=
+2026-05-07 12:46:05,137 [INFO]     (16/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz
+2026-05-07 12:46:05,350 [INFO]     (17/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?in=
+2026-05-07 12:46:05,594 [INFO]     (18/20) : http://localhost:7000/xss/dom/domwrite_hash_urlstyle?in=
+2026-05-07 12:46:06,249 [INFO]     (19/20) : http://localhost:7000/xss/dom/domwrite_hash_urlstyle?param=
+2026-05-07 12:46:07,054 [INFO]     (20/20) : http://localhost:7000/xss/dom/domwrite?in=
+2026-05-07 12:46:07,833 [INFO] Found 3 vulnerabilities
+2026-05-07 12:46:07,833 [INFO] Method 2: Batch file scanning
+2026-05-07 12:46:07,834 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 12:46:21,457 [INFO]      : 0
+2026-05-07 12:46:21,504 [INFO] Crawler mode total found 97 vulnerabilities
+2026-05-07 12:46:21,504 [INFO]  found 97 vulnerabilities
+2026-05-07 12:46:21,504 [INFO] 
+Trying strategy: 
+2026-05-07 12:46:21,504 [INFO] Using XSStrike discovered injection points
+2026-05-07 12:46:21,506 [INFO] Found 44 XSStrike injection points
+2026-05-07 12:46:21,506 [INFO] Method 1: Individual injection point precise scanning
+2026-05-07 12:46:21,506 [INFO]     (1/30) : http://localhost:7000/xss/dom/domwrite?in=...
+2026-05-07 12:46:22,183 [INFO] Found 3 vulnerabilities
+2026-05-07 12:46:22,183 [INFO]     (2/30) : http://localhost:7000/xss/reflect/backslash1?in=...
+2026-05-07 12:46:22,607 [INFO]     (3/30) : http://localhost:7000/xss/reflect/basic?in=...
+2026-05-07 12:46:23,020 [INFO] Found 5 vulnerabilities
+2026-05-07 12:46:23,020 [INFO]     (4/30) : http://localhost:7000/xss/reflect/basic_in_tag?in=...
+2026-05-07 12:46:23,411 [INFO] Found 5 vulnerabilities
+2026-05-07 12:46:23,412 [INFO]     (5/30) : http://localhost:7000/xss/reflect/doubq1?in=...
+2026-05-07 12:46:23,812 [INFO] Found 2 vulnerabilities
+2026-05-07 12:46:23,812 [INFO]     (6/30) : http://localhost:7000/xss/reflect/enc2?in=...
+2026-05-07 12:46:24,227 [INFO] Found 2 vulnerabilities
+2026-05-07 12:46:24,228 [INFO]     (7/30) : http://localhost:7000/xss/reflect/enc2_fp?in=...
+2026-05-07 12:46:24,618 [INFO] Found 1 vulnerabilities
+2026-05-07 12:46:24,618 [INFO]     (8/30) : http://localhost:7000/xss/reflect/full1?in=...
+2026-05-07 12:46:25,029 [INFO] Found 4 vulnerabilities
+2026-05-07 12:46:25,029 [INFO]     (9/30) : http://localhost:7000/xss/reflect/full_cookies1?in=...
+2026-05-07 12:46:25,267 [INFO]     (10/30) : http://localhost:7000/xss/reflect/full_headers1?in=...
+2026-05-07 12:46:25,488 [INFO]     (11/30) : http://localhost:7000/xss/reflect/full_useragent1?in=...
+2026-05-07 12:46:25,699 [INFO]     (12/30) : http://localhost:7000/xss/reflect/js3?in=...
+2026-05-07 12:46:26,081 [INFO]     (13/30) : http://localhost:7000/xss/reflect/js3_fp?in=...
+2026-05-07 12:46:26,476 [INFO] Found 1 vulnerabilities
+2026-05-07 12:46:26,477 [INFO]     (14/30) : http://localhost:7000/xss/reflect/js3_notags?in=...
+2026-05-07 12:46:26,885 [INFO]     (15/30) : http://localhost:7000/xss/reflect/js3_notags_fp?in=...
+2026-05-07 12:46:27,275 [INFO] Found 1 vulnerabilities
+2026-05-07 12:46:27,277 [INFO]     (16/30) : http://localhost:7000/xss/reflect/js3_search_fp?in=...
+2026-05-07 12:46:29,061 [INFO] Found 2 vulnerabilities
+2026-05-07 12:46:29,062 [INFO]     (17/30) : http://localhost:7000/xss/reflect/js4_dq?in=...
+2026-05-07 12:46:29,443 [INFO] Found 1 vulnerabilities
+2026-05-07 12:46:29,444 [INFO]     (18/30) : http://localhost:7000/xss/reflect/js4_dq_fp?in=...
+2026-05-07 12:46:29,834 [INFO] Found 2 vulnerabilities
+2026-05-07 12:46:29,835 [INFO]     (19/30) : http://localhost:7000/xss/reflect/js6_sq?in=...
+2026-05-07 12:46:30,225 [INFO] Found 1 vulnerabilities
+2026-05-07 12:46:30,226 [INFO]     (20/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?in=...
+2026-05-07 12:46:30,620 [INFO] Found 2 vulnerabilities
+2026-05-07 12:46:30,621 [INFO]     (21/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?question_box=...
+2026-05-07 12:46:31,318 [INFO]     (22/30) : http://localhost:7000/xss/reflect/js6_sq_fp?in=...
+2026-05-07 12:46:31,803 [INFO] Found 2 vulnerabilities
+2026-05-07 12:46:31,803 [INFO]     (23/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=...
+2026-05-07 12:46:32,547 [INFO]     (24/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=&page=&question_box=&source=&...
+2026-05-07 12:46:35,528 [INFO]     (25/30) : http://localhost:7000/xss/reflect/js6_sq_fp?page=...
+2026-05-07 12:46:36,783 [INFO]     (26/30) : http://localhost:7000/xss/reflect/js6_sq_fp?question_box=...
+2026-05-07 12:46:37,795 [INFO]     (27/30) : http://localhost:7000/xss/reflect/js6_sq_fp?source=...
+2026-05-07 12:46:38,693 [INFO]     (28/30) : http://localhost:7000/xss/reflect/js6_sq_fp?startover=...
+2026-05-07 12:46:39,670 [INFO]     (29/30) : http://localhost:7000/xss/reflect/js6_sq_fp?y=...
+2026-05-07 12:46:40,566 [INFO]     (30/30) : http://localhost:7000/xss/reflect/js_script_close?in=...
+2026-05-07 12:46:41,146 [INFO] Found 1 vulnerabilities
+2026-05-07 12:46:41,147 [INFO] Method 2: Batch scan remaining injection points
+2026-05-07 12:46:41,147 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test\injectable_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 12:46:41,265 [INFO]      : 1
+2026-05-07 12:46:41,266 [INFO] Known injection points mode total found 120 vulnerabilities
+2026-05-07 12:46:41,266 [INFO]  found 120 vulnerabilities
+2026-05-07 12:46:41,267 [INFO] 
+Trying strategy: 
+2026-05-07 12:46:41,267 [INFO] Using hybrid mode scanning
+2026-05-07 12:46:41,371 [INFO]  found 0 vulnerabilities
+2026-05-07 12:46:41,376 [INFO] False positive detection complete: filtered 83 false positives
+2026-05-07 12:46:41,376 [INFO] URL: 120 -> 37 
+2026-05-07 12:46:41,378 [INFO] Dalfox text report saved: scan_results\test\2_dalfox_url_scan\dalfox_url_report.txt
+2026-05-07 12:46:41,379 [INFO] Dalfox URL scan completed! Best strategy: , found 37 real vulnerabilities
+2026-05-07 12:46:41,380 [INFO] ============================================================
+2026-05-07 12:46:41,380 [INFO] Dalfox File Scan Mode (based on XSStrike generated injection points)
+2026-05-07 12:46:41,381 [INFO] ============================================================
+2026-05-07 12:46:41,381 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\3_dalfox_file_scan\dalfox_file_report.json --format json --timeout 30 --delay 0 --mining-dom --mining-dict --skip-bav --worker 5 --silence
+2026-05-07 12:46:41,381 [INFO] Injection points file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 12:46:41,381 [INFO] Output file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\3_dalfox_file_scan\dalfox_file_report.json
+2026-05-07 12:46:59,431 [INFO] Dalfox return code: 0
+2026-05-07 12:46:59,432 [INFO] Dalfox standard output: [
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Balert%281%29%3B","param":"","payload":"","evidence":"","cwe":"CWE-79","severity":"High","message_str":"Triggered XSS Payload (found dialog in headless)"},
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Cimg%2Fsrc%2Fonerror%3D.1%7Calert%601%60%3E","param":"","payload":"","evidence":"","cwe":"CWE-79...
+2026-05-07 12:46:59,433 [WARNING] Dalfox error output: 2026/05/07 12:46:42 ERROR: could not unmarshal event: json: cannot unmarshal JSON string into Go network.IPAddressSpace within "/resourceIPAddressSpace": unknown IPAddressSpace value: Loopback
+...
+2026-05-07 12:46:59,530 [INFO] Dalfox File scan complete, found 87 potential vulnerabilities
+2026-05-07 12:46:59,531 [INFO] False positive detection complete: filtered 74 false positives
+2026-05-07 12:46:59,531 [INFO] After false positive filtering, 13 real vulnerabilities remain
+2026-05-07 12:46:59,533 [INFO] Dalfox text report saved: scan_results\test\3_dalfox_file_scan\dalfox_file_report.txt
+2026-05-07 12:46:59,535 [INFO] ============================================================
+2026-05-07 12:46:59,535 [INFO] Step 4: Merge and deduplicate results
+2026-05-07 12:46:59,535 [INFO] ============================================================
+2026-05-07 12:46:59,593 [INFO] XSStrike found vulnerabilities: 30
+2026-05-07 12:46:59,608 [INFO] Dalfox found vulnerabilities: 13
+2026-05-07 12:46:59,608 [INFO] Total before deduplication: 43 vulnerabilities
+2026-05-07 12:46:59,608 [INFO] Total after deduplication: 43 unique vulnerabilities
+2026-05-07 12:46:59,609 [INFO] False positive detection complete: filtered 16 false positives
+2026-05-07 12:46:59,610 [INFO] After false positive filtering: 27 real vulnerabilities
+2026-05-07 12:46:59,611 [INFO] Final results saved: scan_results\test\final_xss_results.json
+2026-05-07 12:46:59,611 [INFO] Scan summary saved: scan_results\test\scan_summary.txt
+2026-05-07 12:46:59,611 [INFO] 
+============================================================
+2026-05-07 12:46:59,612 [INFO] Executing intelligent optimization deduplication...
+2026-05-07 12:46:59,612 [INFO] ============================================================
+2026-05-07 12:46:59,612 [INFO] Found 18 independent injection points
+2026-05-07 12:46:59,614 [INFO] Intelligent optimization completed!
+2026-05-07 12:46:59,614 [INFO] Original vulnerability count: 43
+2026-05-07 12:46:59,615 [INFO] After false positive filtering: 27
+2026-05-07 12:46:59,615 [INFO] Optimized injection points: 18
+2026-05-07 12:46:59,615 [INFO] Overall deduplication rate: 58.1%
+2026-05-07 12:46:59,615 [INFO] 
+Severity distribution:
+2026-05-07 12:46:59,615 [INFO]   High: 7 
+2026-05-07 12:46:59,616 [INFO]   Unknown: 11 
+2026-05-07 12:46:59,616 [INFO] 
+Optimized output files:
+2026-05-07 12:46:59,616 [INFO]   Optimized results: scan_results\test\optimized_xss_results.json
+2026-05-07 12:46:59,616 [INFO]   Summary report: scan_results\test\injection_points_summary.txt
+2026-05-07 12:46:59,616 [INFO]   Simplified list: scan_results\test\injection_points_simple.txt
+2026-05-07 12:46:59,617 [INFO] Loaded AI config from ai_config.json
+2026-05-07 12:46:59,617 [INFO] ============================================================
+2026-05-07 12:46:59,617 [INFO] Step 5: AI-powered vulnerability analysis
+2026-05-07 12:46:59,617 [INFO] ============================================================
+2026-05-07 12:46:59,618 [INFO] Using optimized results for AI analysis
+2026-05-07 12:46:59,632 [INFO] Analyzing 18 vulnerabilities with AI (api/gpt-5.5)...
+2026-05-07 12:46:59,633 [INFO] Calling API: https://yunwu.ai/v1/chat/completions (model=gpt-5.5)
+2026-05-07 12:48:01,558 [ERROR] AI analysis failed: The read operation timed out
+2026-05-07 12:48:01,559 [ERROR] AI analysis failed: The read operation timed out
+2026-05-07 12:48:01,559 [WARNING] Continuing without AI analysis
+2026-05-07 12:49:02,570 [INFO] Initializing scan task: test_2
+2026-05-07 12:49:02,570 [INFO] Target URL: http://localhost:7000/
+2026-05-07 12:49:02,570 [INFO] Output directory: scan_results\test_2
+2026-05-07 12:49:02,571 [INFO] ============================================================
+2026-05-07 12:49:02,571 [INFO] XSStrike URL Scan Mode
+2026-05-07 12:49:02,571 [INFO] ============================================================
+2026-05-07 12:49:02,572 [INFO] Executing command: C:\ProgramData\miniconda3\python.exe C:\Users\ASUS\Desktop\Xsscaner\XSStrike\xsstrike.py -u http://localhost:7000/ -t 5 -d 0 --console-log-level INFO --crawl -l 2
+2026-05-07 12:49:02,572 [INFO] Working directory: C:\Users\ASUS\Desktop\Xsscaner\XSStrike
+2026-05-07 12:50:27,848 [ERROR] XSStrike execution failed:
+2026-05-07 12:50:27,848 [ERROR] Return code: 3221225786
+2026-05-07 12:50:27,849 [ERROR] Error output: 
+2026-05-07 12:50:37,594 [INFO] Loaded AI config from ai_config.json
+2026-05-07 12:50:41,199 [INFO] Loaded AI config from ai_config.json
+2026-05-07 12:51:11,712 [INFO] Initializing scan task: test
+2026-05-07 12:51:11,712 [INFO] Target URL: http://localhost:7000/
+2026-05-07 12:51:11,714 [INFO] Output directory: scan_results\test
+2026-05-07 12:51:11,714 [INFO] ============================================================
+2026-05-07 12:51:11,714 [INFO] XSStrike URL Scan Mode
+2026-05-07 12:51:11,715 [INFO] ============================================================
+2026-05-07 12:51:11,715 [INFO] Executing command: C:\ProgramData\miniconda3\python.exe C:\Users\ASUS\Desktop\Xsscaner\XSStrike\xsstrike.py -u http://localhost:7000/ -t 5 -d 0 --console-log-level INFO --crawl -l 2
+2026-05-07 12:51:11,715 [INFO] Working directory: C:\Users\ASUS\Desktop\Xsscaner\XSStrike
+2026-05-07 12:52:08,018 [INFO] URL cleanup complete: 44 valid URLs (original: 48)
+2026-05-07 12:52:08,020 [INFO] XSStrike injection points saved: scan_results\test\1_xsstrike_url_scan\injectable_urls.txt
+2026-05-07 12:52:08,020 [INFO] XSStrike URL scan found 44 valid injection points
+2026-05-07 12:52:08,021 [INFO] XSStrike vulnerability findings saved: scan_results\test\1_xsstrike_url_scan\vulnerable_findings.json
+2026-05-07 12:52:08,022 [INFO] ============================================================
+2026-05-07 12:52:08,022 [INFO] Dalfox URL Scan Mode (crawler auto-discovery)
+2026-05-07 12:52:08,022 [INFO] ============================================================
+2026-05-07 12:52:08,023 [INFO] 
+Trying strategy: 
+2026-05-07 12:52:08,023 [INFO] Using custom crawler + Dalfox URL scan
+2026-05-07 12:52:08,023 [INFO] Starting crawler to discover URLs, max depth: 2
+2026-05-07 12:52:08,023 [INFO] Crawling (depth 0): http://localhost:7000/
+2026-05-07 12:52:08,046 [INFO] URL filtering complete: 134 -> 91
+2026-05-07 12:52:08,047 [INFO] Crawler complete, discovered 134 URLs, filtered to 50 high-quality URLs
+2026-05-07 12:52:08,049 [INFO] Saved 50 discovered URLs to: scan_results\test\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 12:52:08,049 [INFO] Method 1: Individual URL scanning
+2026-05-07 12:52:08,050 [INFO]     (1/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?input=
+2026-05-07 12:52:08,283 [INFO]     (2/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?test=
+2026-05-07 12:52:08,502 [INFO]     (3/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?param=
+2026-05-07 12:52:08,720 [INFO]     (4/20) : http://localhost:7000/xss/dom/domwrite?in=abc?input=
+2026-05-07 12:52:09,613 [INFO] Found 3 vulnerabilities
+2026-05-07 12:52:09,616 [INFO]     (5/20) : http://localhost:7000/xss/dom/domwrite?in=abc?test=
+2026-05-07 12:52:10,585 [INFO] Found 3 vulnerabilities
+2026-05-07 12:52:10,586 [INFO]     (6/20) : http://localhost:7000/xss/dom/domwrite?in=abc?param=
+2026-05-07 12:52:11,538 [INFO] Found 3 vulnerabilities
+2026-05-07 12:52:11,539 [INFO]     (7/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?test=
+2026-05-07 12:52:12,000 [INFO]     (8/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?input=
+2026-05-07 12:52:12,417 [INFO]     (9/20) : http://localhost:7000/xss/reflect/raw1?in=<xss>?param=
+2026-05-07 12:52:12,887 [INFO]     (10/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?param=
+2026-05-07 12:52:13,123 [INFO]     (11/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?input=
+2026-05-07 12:52:13,346 [INFO]     (12/20) : http://localhost:7000/xss/reflect/full_cookies1?in=xyz?test=
+2026-05-07 12:52:13,575 [INFO]     (13/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?test=
+2026-05-07 12:52:13,804 [INFO]     (14/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?param=
+2026-05-07 12:52:14,039 [INFO]     (15/20) : http://localhost:7000/xss/reflect/full_headers1?in=xyz?input=
+2026-05-07 12:52:14,293 [INFO]     (16/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz
+2026-05-07 12:52:14,522 [INFO]     (17/20) : http://localhost:7000/xss/reflect/full_useragent1?in=xyz?in=
+2026-05-07 12:52:14,756 [INFO]     (18/20) : http://localhost:7000/xss/dom/domwrite_hash_urlstyle?in=
+2026-05-07 12:52:15,581 [INFO]     (19/20) : http://localhost:7000/xss/dom/domwrite_hash_urlstyle?param=
+2026-05-07 12:52:16,407 [INFO]     (20/20) : http://localhost:7000/xss/dom/yuinode_hash?in=
+2026-05-07 12:52:19,805 [INFO] Method 2: Batch file scanning
+2026-05-07 12:52:19,805 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 12:52:36,373 [INFO]      : 0
+2026-05-07 12:52:36,386 [INFO] Crawler mode total found 121 vulnerabilities
+2026-05-07 12:52:36,386 [INFO]  found 121 vulnerabilities
+2026-05-07 12:52:36,386 [INFO] 
+Trying strategy: 
+2026-05-07 12:52:36,387 [INFO] Using XSStrike discovered injection points
+2026-05-07 12:52:36,389 [INFO] Found 44 XSStrike injection points
+2026-05-07 12:52:36,389 [INFO] Method 1: Individual injection point precise scanning
+2026-05-07 12:52:36,389 [INFO]     (1/30) : http://localhost:7000/xss/dom/domwrite?in=...
+2026-05-07 12:52:37,193 [INFO] Found 3 vulnerabilities
+2026-05-07 12:52:37,194 [INFO]     (2/30) : http://localhost:7000/xss/reflect/backslash1?in=...
+2026-05-07 12:52:37,621 [INFO]     (3/30) : http://localhost:7000/xss/reflect/basic?in=...
+2026-05-07 12:52:38,093 [INFO] Found 3 vulnerabilities
+2026-05-07 12:52:38,094 [INFO]     (4/30) : http://localhost:7000/xss/reflect/basic_in_tag?in=...
+2026-05-07 12:52:38,494 [INFO] Found 1 vulnerabilities
+2026-05-07 12:52:38,495 [INFO]     (5/30) : http://localhost:7000/xss/reflect/doubq1?in=...
+2026-05-07 12:52:38,908 [INFO] Found 2 vulnerabilities
+2026-05-07 12:52:38,909 [INFO]     (6/30) : http://localhost:7000/xss/reflect/enc2?in=...
+2026-05-07 12:52:39,309 [INFO] Found 2 vulnerabilities
+2026-05-07 12:52:39,310 [INFO]     (7/30) : http://localhost:7000/xss/reflect/enc2_fp?in=...
+2026-05-07 12:52:39,711 [INFO] Found 1 vulnerabilities
+2026-05-07 12:52:39,712 [INFO]     (8/30) : http://localhost:7000/xss/reflect/full1?in=...
+2026-05-07 12:52:40,129 [INFO] Found 1 vulnerabilities
+2026-05-07 12:52:40,130 [INFO]     (9/30) : http://localhost:7000/xss/reflect/full_cookies1?in=...
+2026-05-07 12:52:40,371 [INFO]     (10/30) : http://localhost:7000/xss/reflect/full_headers1?in=...
+2026-05-07 12:52:40,601 [INFO]     (11/30) : http://localhost:7000/xss/reflect/full_useragent1?in=...
+2026-05-07 12:52:40,839 [INFO]     (12/30) : http://localhost:7000/xss/reflect/js3?in=...
+2026-05-07 12:52:41,266 [INFO]     (13/30) : http://localhost:7000/xss/reflect/js3_fp?in=...
+2026-05-07 12:52:41,707 [INFO] Found 1 vulnerabilities
+2026-05-07 12:52:41,708 [INFO]     (14/30) : http://localhost:7000/xss/reflect/js3_notags?in=...
+2026-05-07 12:52:42,153 [INFO]     (15/30) : http://localhost:7000/xss/reflect/js3_notags_fp?in=...
+2026-05-07 12:52:42,596 [INFO] Found 1 vulnerabilities
+2026-05-07 12:52:42,597 [INFO]     (16/30) : http://localhost:7000/xss/reflect/js3_search_fp?in=...
+2026-05-07 12:52:44,511 [INFO] Found 2 vulnerabilities
+2026-05-07 12:52:44,511 [INFO]     (17/30) : http://localhost:7000/xss/reflect/js4_dq?in=...
+2026-05-07 12:52:44,920 [INFO] Found 1 vulnerabilities
+2026-05-07 12:52:44,921 [INFO]     (18/30) : http://localhost:7000/xss/reflect/js4_dq_fp?in=...
+2026-05-07 12:52:45,416 [INFO] Found 2 vulnerabilities
+2026-05-07 12:52:45,417 [INFO]     (19/30) : http://localhost:7000/xss/reflect/js6_sq?in=...
+2026-05-07 12:52:45,828 [INFO] Found 1 vulnerabilities
+2026-05-07 12:52:45,828 [INFO]     (20/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?in=...
+2026-05-07 12:52:46,256 [INFO] Found 2 vulnerabilities
+2026-05-07 12:52:46,257 [INFO]     (21/30) : http://localhost:7000/xss/reflect/js6_sq_combo1?question_box=...
+2026-05-07 12:52:47,058 [INFO]     (22/30) : http://localhost:7000/xss/reflect/js6_sq_fp?in=...
+2026-05-07 12:52:47,576 [INFO] Found 2 vulnerabilities
+2026-05-07 12:52:47,577 [INFO]     (23/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=...
+2026-05-07 12:52:48,488 [INFO]     (24/30) : http://localhost:7000/xss/reflect/js6_sq_fp?locale=&page=&question_box=&source=&...
+2026-05-07 12:52:51,487 [INFO]     (25/30) : http://localhost:7000/xss/reflect/js6_sq_fp?page=...
+2026-05-07 12:52:52,703 [INFO]     (26/30) : http://localhost:7000/xss/reflect/js6_sq_fp?question_box=...
+2026-05-07 12:52:53,702 [INFO]     (27/30) : http://localhost:7000/xss/reflect/js6_sq_fp?source=...
+2026-05-07 12:52:54,612 [INFO]     (28/30) : http://localhost:7000/xss/reflect/js6_sq_fp?startover=...
+2026-05-07 12:52:55,571 [INFO]     (29/30) : http://localhost:7000/xss/reflect/js6_sq_fp?y=...
+2026-05-07 12:52:56,516 [INFO]     (30/30) : http://localhost:7000/xss/reflect/js_script_close?in=...
+2026-05-07 12:52:57,061 [INFO] Found 1 vulnerabilities
+2026-05-07 12:52:57,062 [INFO] Method 2: Batch scan remaining injection points
+2026-05-07 12:52:57,062 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file scan_results\test\injectable_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\dalfox_url_report.json --format...
+2026-05-07 12:52:57,189 [INFO]      : 1
+2026-05-07 12:52:57,190 [INFO] Known injection points mode total found 138 vulnerabilities
+2026-05-07 12:52:57,190 [INFO]  found 138 vulnerabilities
+2026-05-07 12:52:57,190 [INFO] 
+Trying strategy: 
+2026-05-07 12:52:57,190 [INFO] Using hybrid mode scanning
+2026-05-07 12:52:57,294 [INFO]  found 0 vulnerabilities
+2026-05-07 12:52:57,299 [INFO] False positive detection complete: filtered 113 false positives
+2026-05-07 12:52:57,299 [INFO] URL: 138 -> 25 
+2026-05-07 12:52:57,301 [INFO] Dalfox text report saved: scan_results\test\2_dalfox_url_scan\dalfox_url_report.txt
+2026-05-07 12:52:57,302 [INFO] Dalfox URL scan completed! Best strategy: , found 25 real vulnerabilities
+2026-05-07 12:52:57,303 [INFO] ============================================================
+2026-05-07 12:52:57,303 [INFO] Dalfox File Scan Mode (based on XSStrike generated injection points)
+2026-05-07 12:52:57,303 [INFO] ============================================================
+2026-05-07 12:52:57,303 [INFO] Executing command: C:\Users\ASUS\Desktop\Xsscaner\dalfox\dalfox.exe file C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\crawled_urls.txt --output C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\3_dalfox_file_scan\dalfox_file_report.json --format json --timeout 30 --delay 0 --mining-dom --mining-dict --skip-bav --worker 5 --silence
+2026-05-07 12:52:57,304 [INFO] Injection points file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\2_dalfox_url_scan\crawled_urls.txt
+2026-05-07 12:52:57,304 [INFO] Output file: C:\Users\ASUS\Desktop\Xsscaner\scan_results\test\3_dalfox_file_scan\dalfox_file_report.json
+2026-05-07 12:53:15,718 [INFO] Dalfox return code: 0
+2026-05-07 12:53:15,718 [INFO] Dalfox standard output: [
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Balert%281%29%3B","param":"","payload":"","evidence":"","cwe":"CWE-79","severity":"High","message_str":"Triggered XSS Payload (found dialog in headless)"},
+{"type":"V","inject_type":"headless","poc_type":"plain","method":"GET","data":"http://localhost:7000/xss/dom/domwrite?in=%3Cimg%2Fsrc%2Fonerror%3D.1%7Calert%601%60%3E","param":"","payload":"","evidence":"","cwe":"CWE-79...
+2026-05-07 12:53:15,719 [WARNING] Dalfox error output: 2026/05/07 12:52:58 ERROR: could not unmarshal event: json: cannot unmarshal JSON string into Go network.IPAddressSpace within "/resourceIPAddressSpace": unknown IPAddressSpace value: Loopback
+...
+2026-05-07 12:53:15,764 [INFO] Dalfox File scan complete, found 119 potential vulnerabilities
+2026-05-07 12:53:15,765 [INFO] False positive detection complete: filtered 104 false positives
+2026-05-07 12:53:15,766 [INFO] After false positive filtering, 15 real vulnerabilities remain
+2026-05-07 12:53:15,767 [INFO] Dalfox text report saved: scan_results\test\3_dalfox_file_scan\dalfox_file_report.txt
+2026-05-07 12:53:15,769 [INFO] ============================================================
+2026-05-07 12:53:15,770 [INFO] Step 4: Merge and deduplicate results
+2026-05-07 12:53:15,770 [INFO] ============================================================
+2026-05-07 12:53:15,794 [INFO] XSStrike found vulnerabilities: 30
+2026-05-07 12:53:15,811 [INFO] Dalfox found vulnerabilities: 15
+2026-05-07 12:53:15,811 [INFO] Total before deduplication: 45 vulnerabilities
+2026-05-07 12:53:15,811 [INFO] Total after deduplication: 45 unique vulnerabilities
+2026-05-07 12:53:15,813 [INFO] False positive detection complete: filtered 19 false positives
+2026-05-07 12:53:15,814 [INFO] After false positive filtering: 26 real vulnerabilities
+2026-05-07 12:53:15,816 [INFO] Final results saved: scan_results\test\final_xss_results.json
+2026-05-07 12:53:15,816 [INFO] Scan summary saved: scan_results\test\scan_summary.txt
+2026-05-07 12:53:15,816 [INFO] 
+============================================================
+2026-05-07 12:53:15,817 [INFO] Executing intelligent optimization deduplication...
+2026-05-07 12:53:15,817 [INFO] ============================================================
+2026-05-07 12:53:15,817 [INFO] Found 14 independent injection points
+2026-05-07 12:53:15,821 [INFO] Intelligent optimization completed!
+2026-05-07 12:53:15,822 [INFO] Original vulnerability count: 45
+2026-05-07 12:53:15,822 [INFO] After false positive filtering: 26
+2026-05-07 12:53:15,823 [INFO] Optimized injection points: 14
+2026-05-07 12:53:15,823 [INFO] Overall deduplication rate: 68.9%
+2026-05-07 12:53:15,823 [INFO] 
+Severity distribution:
+2026-05-07 12:53:15,823 [INFO]   High: 7 
+2026-05-07 12:53:15,824 [INFO]   Unknown: 7 
+2026-05-07 12:53:15,824 [INFO] 
+Optimized output files:
+2026-05-07 12:53:15,824 [INFO]   Optimized results: scan_results\test\optimized_xss_results.json
+2026-05-07 12:53:15,824 [INFO]   Summary report: scan_results\test\injection_points_summary.txt
+2026-05-07 12:53:15,824 [INFO]   Simplified list: scan_results\test\injection_points_simple.txt
+2026-05-07 12:53:15,825 [INFO] Loaded AI config from ai_config.json
+2026-05-07 12:53:15,825 [INFO] ============================================================
+2026-05-07 12:53:15,825 [INFO] Step 5: AI-powered vulnerability analysis
+2026-05-07 12:53:15,825 [INFO] ============================================================
+2026-05-07 12:53:15,826 [INFO] Using optimized results for AI analysis
+2026-05-07 12:53:15,835 [INFO] Analyzing 14 vulnerabilities with AI (api/gpt-5.5)...
+2026-05-07 12:53:15,837 [INFO] Calling API: https://yunwu.ai/v1/chat/completions (model=gpt-5.5)
+2026-05-07 12:55:48,030 [INFO] HTTP Request: POST https://yunwu.ai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-05-07 12:55:48,044 [INFO] API raw response length: 7229 chars
+2026-05-07 12:55:48,045 [INFO] API response keys: ['id', 'object', 'created', 'model', 'choices', 'usage']
+2026-05-07 12:55:48,046 [INFO] AI response received (5995 chars)
+2026-05-07 12:55:48,049 [INFO] AI analysis completed: 14 vulnerabilities analyzed
+2026-05-07 12:55:48,049 [INFO] AI results saved: scan_results\test\ai_analysis_results.json
+2026-05-07 12:55:48,049 [INFO] AI report saved: scan_results\test\ai_report.txt

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(docker-compose --profile production down -v --rmi all)"
+    ],
+    "deny": []
+  }
+}

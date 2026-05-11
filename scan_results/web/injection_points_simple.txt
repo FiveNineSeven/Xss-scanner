@@ -1,0 +1,16 @@
+http://127.0.0.1:7000/xss/reflect/full1?in=
+http://127.0.0.1:7000/xss/reflect/basic?in=
+http://127.0.0.1:7000/xss/reflect/doubq1?in=
+http://127.0.0.1:7000/xss/reflect/onmouseover?in=
+http://127.0.0.1:7000/xss/reflect/onmouseover_unquoted?in=
+http://127.0.0.1:7000/xss/dom/domwrite?in=
+http://127.0.0.1:7000/xss/reflect/textarea2?in=
+http://127.0.0.1:7000/xss/reflect/js_script_close?in=
+http://127.0.0.1:7000/xss/reflect/textarea1?in=
+http://127.0.0.1:7000/xss/reflect/basic_in_tag?in=
+http://127.0.0.1:7000/xss/reflect/raw1?in=
+http://127.0.0.1:7000/xss/reflect/enc2?in=
+http://127.0.0.1:7000/xss/reflect/js6_sq?in=
+http://127.0.0.1:7000/xss/reflect/js3_notags?in=
+http://127.0.0.1:7000/xss/reflect/js3?in=
+http://127.0.0.1:7000/xss/reflect/js4_dq?in=

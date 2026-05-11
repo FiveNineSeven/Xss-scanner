@@ -1,0 +1,34 @@
+# Xsscaner 项目依赖
+# Python 版本要求: >=3.7
+
+# 核心HTTP请求库
+requests>=2.25.1
+
+# HTML解析库
+beautifulsoup4>=4.9.3
+
+# URL解析（Python标准库，但明确列出版本兼容性）
+# urllib.parse - 内置模块
+
+# 可选：更好的命令行参数解析
+# argparse - 内置模块
+
+# 可选：改进的日志输出
+colorama>=0.4.4
+
+# 可选：JSON处理增强
+# json - 内置模块
+
+# 可选：性能监控
+psutil>=5.8.0
+
+# AI分析模块（Ollama / OpenAI兼容API）
+httpx>=0.24.0
+
+# 开发和测试依赖（可选）
+# pytest>=6.2.0
+# pytest-cov>=2.11.0
+
+# Docker构建时可能需要的依赖
+wheel>=0.36.0
+setuptools>=50.0.0

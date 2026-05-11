@@ -1,0 +1,14 @@
+http://localhost:7000/xss/reflect/full1?in=
+http://localhost:7000/xss/reflect/basic?in=
+http://localhost:7000/xss/reflect/doubq1?in=
+http://localhost:7000/xss/reflect/onmouseover_unquoted?in=
+http://localhost:7000/xss/reflect/onmouseover?in=
+http://localhost:7000/xss/reflect/onmouseover_div_unquoted?in=
+http://localhost:7000/xss/dom/domwrite?in=
+http://localhost:7000/xss/reflect/js3?in=
+http://localhost:7000/xss/reflect/textarea2?in=
+http://localhost:7000/xss/reflect/js_script_close?in=
+http://localhost:7000/xss/reflect/js4_dq?in=
+http://localhost:7000/xss/reflect/textarea1?in=
+http://localhost:7000/xss/reflect/js3_notags?in=
+http://localhost:7000/xss/reflect/basic_in_tag?in=

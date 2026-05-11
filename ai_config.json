@@ -1,0 +1,17 @@
+{
+  "enabled": false,
+  "backend": "ollama",
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "model": "qwen2.5:7b",
+    "timeout": 120
+  },
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "",
+    "model": "gpt-4o-mini",
+    "timeout": 300
+  },
+  "language": "zh",
+  "max_tokens": 8192
+}

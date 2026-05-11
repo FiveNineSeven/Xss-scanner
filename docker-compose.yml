@@ -1,0 +1,64 @@
+services:
+  xsscaner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: xsscaner:latest
+    container_name: xsscaner
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./scan_results:/app/scan_results
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - xsscaner-net
+
+  # Optional: Nginx reverse proxy for production
+  # Usage: docker-compose --profile production up -d
+  nginx:
+    image: nginx:alpine
+    container_name: xsscaner-nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - xsscaner
+    networks:
+      - xsscaner-net
+    profiles:
+      - production
+
+  # Optional: Ollama for local AI analysis
+  # Usage: docker-compose --profile ai up -d
+  # Then configure ai_config.json: backend="ollama", ollama.base_url="http://ollama:11434"
+  ollama:
+    image: ollama/ollama:latest
+    container_name: xsscaner-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    networks:
+      - xsscaner-net
+    profiles:
+      - ai
+
+volumes:
+  ollama-data:
+
+networks:
+  xsscaner-net:
+    driver: bridge
