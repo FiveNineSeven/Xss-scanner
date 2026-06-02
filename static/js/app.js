@@ -263,7 +263,7 @@
                 $('stat-total').textContent = st.total;
                 El.statsRow.classList.remove('hidden');
 
-                El.vulnTbody.innerHTML = vulns.map((v, i) => renderVulnRow(v, i)).join('');
+                El.vulnTbody.innerHTML = vulns.map((v, i) => renderVulnRow(v, i, scanId)).join('');
                 El.vulnWrap.classList.remove('hidden');
             } else {
                 El.resEmpty.classList.remove('hidden');
@@ -667,4 +667,288 @@
     } else {
         init();
     }
+})();
+
+// ================================================================
+// AI 修复弹窗逻辑（全局，供 components.js 中的按钮 onclick 调用）
+// ================================================================
+(function () {
+    'use strict';
+
+    // 当前修复状态
+    let _currentFixId   = null;
+    let _currentScanId  = null;
+    let _currentVulnIdx = null;
+
+    const modal    = () => document.getElementById('fix-modal');
+    const loading  = () => document.getElementById('fix-loading');
+    const result   = () => document.getElementById('fix-result');
+    const errBox   = () => document.getElementById('fix-error');
+    const errMsg   = () => document.getElementById('fix-error-msg');
+
+    function _showState(state) {
+        ['fix-loading','fix-result','fix-error'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden', id !== state);
+        });
+    }
+
+    function _closeModal() {
+        const m = modal();
+        if (m) m.classList.add('hidden');
+        _currentFixId = null;
+    }
+
+    function _renderFixResult(data) {
+        _currentFixId = data.fix_id;
+
+        // Meta bar
+        document.getElementById('fix-meta-url').textContent = data.vuln_url || '';
+        const badge = document.getElementById('fix-mode-badge');
+        if (data.mode === 'whitebox') {
+            badge.textContent = '白盒修复'; badge.className = 'fix-mode-badge whitebox';
+        } else {
+            badge.textContent = '黑盒建议'; badge.className = 'fix-mode-badge blackbox';
+        }
+
+        // Principle
+        document.getElementById('fix-principle-box').textContent = data.fix_principle || '';
+
+        // Diff
+        document.getElementById('fix-original-code').textContent = data.original_code || '';
+        document.getElementById('fix-fixed-code').textContent    = data.fixed_code    || '';
+
+        // Explanation
+        document.getElementById('fix-explanation').textContent = data.explanation || '';
+
+        // Buttons
+        const applyBtn  = document.getElementById('fix-apply-btn');
+        const verifyBtn = document.getElementById('fix-verify-btn');
+        const verifyRes = document.getElementById('fix-verify-result');
+
+        if (data.mode === 'whitebox') {
+            applyBtn.classList.remove('hidden');
+            if (data.status === 'applied' || data.status === 'verified') {
+                applyBtn.disabled = true;
+                applyBtn.textContent = '✓ 已应用';
+                verifyBtn.classList.remove('hidden');
+                verifyBtn.disabled = false;
+            } else {
+                applyBtn.disabled = false;
+                applyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 应用修复';
+                verifyBtn.classList.add('hidden');
+            }
+        } else {
+            applyBtn.classList.add('hidden');
+            verifyBtn.classList.add('hidden');
+        }
+
+        verifyRes.classList.add('hidden');
+
+        // Show verified result if already done
+        if (data.still_vulnerable === false) {
+            verifyRes.className = 'fix-verify-result fix-verify-success';
+            verifyRes.innerHTML = '✅ 修复验证成功 — 漏洞已消除';
+            verifyRes.classList.remove('hidden');
+        } else if (data.still_vulnerable === true) {
+            verifyRes.className = 'fix-verify-result fix-verify-fail';
+            verifyRes.innerHTML = '❌ 修复验证失败 — 漏洞仍然存在';
+            verifyRes.classList.remove('hidden');
+        }
+
+        _showState('fix-result');
+    }
+
+    async function _doAnalyze() {
+        _showState('fix-loading');
+        try {
+            const data = await API.fixAnalyze(_currentScanId, _currentVulnIdx);
+            _renderFixResult(data);
+        } catch (err) {
+            errMsg().textContent = err.message || '分析失败，请检查 AI 配置是否正确';
+            _showState('fix-error');
+        }
+    }
+
+    // ── 全局入口（供 components.js 的 onclick 调用） ──────────
+    window.openFixModal = async function (scanId, vulnIndex) {
+        _currentScanId  = scanId;
+        _currentVulnIdx = vulnIndex;
+        _currentFixId   = null;
+
+        const m = modal();
+        if (!m) return;
+        m.classList.remove('hidden');
+        await _doAnalyze();
+    };
+
+    // ── 绑定弹窗内部按钮 ──────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+        // 关闭按钮
+        document.getElementById('fix-modal-close')?.addEventListener('click', _closeModal);
+        document.getElementById('fix-modal-backdrop')?.addEventListener('click', _closeModal);
+
+        // 应用修复
+        document.getElementById('fix-apply-btn')?.addEventListener('click', async () => {
+            if (!_currentFixId) return;
+            const btn = document.getElementById('fix-apply-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner" style="width:12px;height:12px;border-width:2px"></span> 应用中...';
+            try {
+                await API.fixApply(_currentFixId);
+                toast('修复已应用，靶场正在重启...', 'success');
+                btn.textContent = '✓ 已应用';
+                const verifyBtn = document.getElementById('fix-verify-btn');
+                verifyBtn.classList.remove('hidden');
+                verifyBtn.disabled = false;
+            } catch (err) {
+                toast(`应用失败: ${err.message}`, 'error');
+                btn.disabled = false;
+                btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 应用修复';
+            }
+        });
+
+        // 验证修复
+        document.getElementById('fix-verify-btn')?.addEventListener('click', async () => {
+            if (!_currentFixId) return;
+            const btn = document.getElementById('fix-verify-btn');
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner" style="width:12px;height:12px;border-width:2px"></span> 验证中...';
+            try {
+                const res = await API.fixVerify(_currentFixId);
+                const box = document.getElementById('fix-verify-result');
+                box.classList.remove('hidden');
+                if (res.still_vulnerable === false) {
+                    box.className = 'fix-verify-result fix-verify-success';
+                    box.innerHTML = `✅ 修复验证成功 — ${res.detail || '漏洞已消除'}`;
+                    toast('修复验证成功！漏洞已消除', 'success');
+                } else {
+                    box.className = 'fix-verify-result fix-verify-fail';
+                    box.innerHTML = `❌ 修复验证失败 — ${res.detail || '漏洞仍然存在'}`;
+                    toast('修复验证失败，漏洞仍存在', 'error');
+                }
+            } catch (err) {
+                toast(`验证失败: ${err.message}`, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg> 验证修复';
+            }
+        });
+
+        // 复制修复代码
+        document.getElementById('fix-copy-btn')?.addEventListener('click', () => {
+            const code = document.getElementById('fix-fixed-code')?.textContent || '';
+            navigator.clipboard.writeText(code).then(() => toast('修复代码已复制', 'success'));
+        });
+
+        // 重新生成
+        document.getElementById('fix-regen-btn')?.addEventListener('click', () => {
+            _currentFixId = null;
+            _doAnalyze();
+        });
+
+        // 错误重试
+        document.getElementById('fix-retry-btn')?.addEventListener('click', _doAnalyze);
+    });
+})();
+
+// ================================================================
+// 靶场管理面板逻辑
+// ================================================================
+(function () {
+    'use strict';
+
+    let _panelVisible = false;
+
+    function _setPanelVisible(v) {
+        _panelVisible = v;
+        const panel = document.getElementById('target-panel');
+        if (panel) panel.classList.toggle('hidden', !v);
+    }
+
+    async function _refreshTargetInfo() {
+        try {
+            const info = await API.targetInfo();
+            const dot      = document.getElementById('target-dot');
+            const txt      = document.getElementById('target-status-text');
+            const link     = document.getElementById('target-url-link');
+            const startBtn = document.getElementById('target-start-btn');
+            const stopBtn  = document.getElementById('target-stop-btn');
+            const vulnList = document.getElementById('target-vuln-list');
+
+            if (dot) dot.className = 'target-dot' + (info.running ? ' running' : '');
+            if (txt) txt.textContent = info.running ? `运行中 :${info.target_port}` : '未运行';
+            if (link) {
+                link.classList.toggle('hidden', !info.running);
+                if (info.running && info.url) link.href = info.url;
+            }
+            if (startBtn) startBtn.classList.toggle('hidden', info.running);
+            if (stopBtn)  stopBtn.classList.toggle('hidden', !info.running);
+
+            // Render vuln list
+            if (vulnList && info.vulnerabilities) {
+                vulnList.innerHTML = info.vulnerabilities.map(v => `
+                    <div class="target-vuln-item" onclick="useTargetUrl('${encodeURIComponent(info.url || '')}','${encodeURIComponent(v.path)}','${encodeURIComponent(v.param)}')">
+                        <span class="vuln-path">${v.path}?${v.param}=</span>
+                        <span class="vuln-type-badge">${v.type}</span>
+                    </div>`).join('');
+            }
+        } catch { /* ignore when API is offline */ }
+    }
+
+    window.useTargetUrl = function (baseUrl, path, param) {
+        const url = decodeURIComponent(baseUrl) + decodeURIComponent(path) + '?' + decodeURIComponent(param) + '=test';
+        const targetInput = document.getElementById('target_url');
+        if (targetInput) {
+            targetInput.value = url;
+            // Trigger CLI update
+            targetInput.dispatchEvent(new Event('input'));
+        }
+        // Switch to scan tab
+        document.querySelector('.nav-tab[data-tab="scan"]')?.click();
+        _setPanelVisible(false);
+        toast('扫描目标已填入，可直接点击 Start Scan', 'info');
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('target-fab-btn')?.addEventListener('click', () => {
+            _setPanelVisible(!_panelVisible);
+            if (_panelVisible) _refreshTargetInfo();
+        });
+        document.getElementById('target-panel-close')?.addEventListener('click', () => _setPanelVisible(false));
+
+        document.getElementById('target-start-btn')?.addEventListener('click', async () => {
+            const btn = document.getElementById('target-start-btn');
+            if (btn) { btn.disabled = true; btn.textContent = '启动中...'; }
+            try {
+                await API.targetStart();
+                toast('靶场已启动 http://localhost:8888', 'success');
+                await _refreshTargetInfo();
+            } catch (err) {
+                toast(`启动失败: ${err.message}`, 'error');
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = '启动靶场'; }
+            }
+        });
+
+        document.getElementById('target-stop-btn')?.addEventListener('click', async () => {
+            try {
+                await API.targetStop();
+                toast('靶场已停止', 'info');
+                await _refreshTargetInfo();
+            } catch (err) {
+                toast(`停止失败: ${err.message}`, 'error');
+            }
+        });
+
+        document.getElementById('target-reset-btn')?.addEventListener('click', async () => {
+            try {
+                const res = await API.targetReset();
+                toast(res.message || '重置成功', 'success');
+                await _refreshTargetInfo();
+            } catch (err) {
+                toast(`重置失败: ${err.message}`, 'error');
+            }
+        });
+    });
 })();

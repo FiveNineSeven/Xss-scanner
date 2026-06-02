@@ -1,0 +1,26 @@
+XSS
+============================================================
+
+ 1 
+
+:
+  High: 1 
+
+:
+  /xss/reflect: 1 
+
+:
+------------------------------------------------------------
+
+ #1
+  URL: /xss/reflect
+  : http://localhost:8888/xss/reflect?q=
+  : q
+  Payload: '><sVg/onload=alert(1) class=dalfox>
+  : High
+  : V
+  : Dalfox
+  Payload: 12
+  : 190
+  : 1 line:  >搜索结果：test'><sVg/onload=alert(1) class=dalfox></h2><form method='GET' 
+

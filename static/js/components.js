@@ -62,12 +62,13 @@ function renderScanCard(scan) {
 }
 
 /* ---------- vuln table row ---------- */
-function renderVulnRow(v, i) {
+function renderVulnRow(v, i, scanId) {
     const url = v.url || v.data || v.injection_point || '-';
     const param = v.parameter || v.param || '-';
     const payload = v.payload || v.best_payload || '-';
     const sev = (v.severity || 'Unknown').toUpperCase();
     const src = v.source || 'Unknown';
+    const sid = scanId ? `data-scan-id="${esc(scanId)}"` : '';
     return `<tr>
         <td>${i+1}</td>
         <td class="cell-url" title="${esc(url)}">${esc(url)}</td>
@@ -75,6 +76,12 @@ function renderVulnRow(v, i) {
         <td><span class="sev ${sevClass(sev)}">${esc(sev)}</span></td>
         <td class="cell-payload" title="${esc(payload)}">${esc(payload)}</td>
         <td><span class="src ${srcClass(src)}">${esc(src)}</span></td>
+        <td>
+            <button class="btn-fix-trigger" onclick="openFixModal('${esc(scanId||'')}', ${i})" title="AI 自动修复">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                AI 修复
+            </button>
+        </td>
     </tr>`;
 }
 

@@ -312,6 +312,7 @@
                                 <th>Severity</th>
                                 <th>Payload</th>
                                 <th>Source</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody id="vuln-tbody"></tbody>
@@ -389,6 +390,109 @@
         <p>Xsscaner v1.0.0 &mdash; XSStrike + Dalfox Integration &mdash; Authorized testing only</p>
     </footer>
 
+</div>
+
+<!-- ====== 靶场管理浮动面板 ====== -->
+<div id="target-panel" class="target-panel hidden">
+    <div class="target-panel-header">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="12" opacity=".2"/></svg>
+        <span>本地 XSS 靶场</span>
+        <button class="target-panel-close" id="target-panel-close">&times;</button>
+    </div>
+    <div class="target-panel-body">
+        <div class="target-status-row">
+            <span class="target-dot" id="target-dot"></span>
+            <span id="target-status-text">未运行</span>
+            <a id="target-url-link" class="target-url-link hidden" href="#" target="_blank">打开靶场</a>
+        </div>
+        <div class="target-btn-row">
+            <button class="btn-target-start" id="target-start-btn">启动靶场</button>
+            <button class="btn-target-stop hidden" id="target-stop-btn">停止靶场</button>
+            <button class="btn-ghost btn-sm" id="target-reset-btn">重置数据</button>
+        </div>
+        <div class="target-vuln-list" id="target-vuln-list"></div>
+    </div>
+</div>
+
+<!-- 靶场面板触发按钮（固定在右下角） -->
+<button class="target-fab" id="target-fab-btn" title="本地 XSS 靶场管理">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/></svg>
+</button>
+
+<!-- ====== AI 修复弹窗 ====== -->
+<div id="fix-modal" class="fix-modal hidden">
+    <div class="fix-modal-backdrop" id="fix-modal-backdrop"></div>
+    <div class="fix-modal-box">
+
+        <div class="fix-modal-header">
+            <div class="fix-modal-title">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                AI 漏洞修复
+            </div>
+            <button class="fix-modal-close" id="fix-modal-close">&times;</button>
+        </div>
+
+        <!-- 加载状态 -->
+        <div id="fix-loading" class="fix-state">
+            <div class="spinner" style="width:32px;height:32px;border-width:3px"></div>
+            <p style="margin-top:1rem;color:var(--text-3)">AI 正在分析漏洞并生成修复方案...</p>
+        </div>
+
+        <!-- 结果 -->
+        <div id="fix-result" class="fix-state hidden">
+            <div class="fix-meta-bar">
+                <span class="fix-meta-url" id="fix-meta-url"></span>
+                <span class="fix-mode-badge" id="fix-mode-badge"></span>
+            </div>
+
+            <div class="fix-principle-box" id="fix-principle-box"></div>
+
+            <div class="fix-diff">
+                <div class="diff-panel diff-before">
+                    <div class="diff-label">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                        修复前（漏洞代码）
+                    </div>
+                    <pre class="diff-code" id="fix-original-code"></pre>
+                </div>
+                <div class="diff-panel diff-after">
+                    <div class="diff-label">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        修复后（安全代码）
+                    </div>
+                    <pre class="diff-code diff-code-fixed" id="fix-fixed-code"></pre>
+                </div>
+            </div>
+
+            <div class="fix-explanation" id="fix-explanation"></div>
+
+            <div class="fix-action-row">
+                <button class="btn-fix-apply" id="fix-apply-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                    应用修复
+                </button>
+                <button class="btn-fix-copy" id="fix-copy-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                    复制修复代码
+                </button>
+                <button class="btn-fix-verify hidden" id="fix-verify-btn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+                    验证修复
+                </button>
+                <button class="btn-ghost btn-sm" id="fix-regen-btn">重新生成</button>
+            </div>
+
+            <div id="fix-verify-result" class="fix-verify-result hidden"></div>
+        </div>
+
+        <!-- 错误状态 -->
+        <div id="fix-error" class="fix-state hidden">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <p class="fix-error-msg" id="fix-error-msg"></p>
+            <button class="btn-ghost btn-sm" id="fix-retry-btn" style="margin-top:.75rem">重试</button>
+        </div>
+
+    </div>
 </div>
 
 <script src="/static/js/api.js"></script>

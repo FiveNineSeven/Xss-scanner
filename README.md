@@ -1,717 +1,443 @@
-# Xsscaner - XSS 漏洞自动化扫描工具
+# Xsscaner — XSS 漏洞自动化扫描与 AI 修复工具
 
-一个集成了 XSStrike 和 Dalfox 的 XSS 漏洞自动化扫描工具，提供命令行和 HTTP API 两种使用方式，支持 Docker 容器化部署。
+集成 XSStrike + Dalfox 双引擎的 XSS 漏洞扫描工具，内置 **AI 智能修复**功能，支持一键定位漏洞代码、生成补丁、验证修复效果。提供可视化 Web UI，无需命令行即可完成完整测试流程。
+
+---
 
 ## 目录
 
-- [功能特性](#功能特性)
-- [安装部署](#安装部署)
-  - [本地部署](#本地部署)
-  - [Docker 部署](#docker-部署)
-- [使用方法](#使用方法)
-  - [命令行使用](#命令行使用)
-  - [HTTP API 使用](#http-api-使用)
-- [输入输出示例](#输入输出示例)
-- [故障排除](#故障排除)
+- [功能概览](#功能概览)
+- [环境要求](#环境要求)
+- [安装步骤](#安装步骤)
+- [启动与运行](#启动与运行)
+- [Web UI 使用说明](#web-ui-使用说明)
+  - [扫描目标](#1-扫描目标)
+  - [扫描模式说明](#2-扫描模式说明)
+  - [查看结果](#3-查看结果)
+  - [AI 分析](#4-ai-分析)
+  - [AI 修复漏洞](#5-ai-修复漏洞)
+  - [使用内置靶场](#6-使用内置靶场)
+- [AI 功能配置](#ai-功能配置)
+- [项目结构](#项目结构)
 - [常见问题](#常见问题)
+- [免责声明](#免责声明)
 
-## 功能特性
+---
 
-- **三种扫描模式**: URL 扫描、爬虫发现、组合扫描
-- **HTTP API**: 提供 RESTful API 接口，支持异步扫描和结果查询
-- **详细报告**: 生成 JSON、TXT 等多种格式的扫描报告
-- **Docker 支持**: 提供完整的 Docker 容器化部署方案
-- **自动化文档**: FastAPI 自动生成 Swagger UI 和 ReDoc 文档
-- **假阳性过滤**: 内置智能过滤机制，减少误报
-- **批量处理**: 支持大规模 URL 批量扫描
+## 功能概览
 
-## 安装部署
+| 功能 | 说明 |
+|------|------|
+| **双引擎扫描** | XSStrike（智能变异）+ Dalfox（高速验证）组合扫描 |
+| **爬虫模式** | 自动爬取站点所有链接，全面发现注入点 |
+| **AI 分析** | 调用大模型对漏洞进行危害分析和利用场景说明 |
+| **AI 自动修复** | AI 读取源代码，生成 diff 补丁，一键应用并验证 |
+| **内置靶场** | 内置含 5 种 XSS 漏洞类型的 Flask 测试靶场 |
+| **Web UI** | 可视化界面，实时进度、结果展示、历史记录 |
+| **扫描历史** | 所有扫描结果持久化保存，随时回溯 |
 
-### 本地部署
+---
 
-#### 系统要求
+## 环境要求
 
-- **Python**: 3.7 或更高版本
-- **操作系统**: Windows、Linux 或 macOS
+| 组件 | 版本要求 | 说明 |
+|------|----------|------|
+| Python | **3.8 及以上** | 推荐 3.10 / 3.12 |
+| 操作系统 | Windows / Linux / macOS | Windows 已内置 `dalfox.exe` |
+| 网络 | 可访问 DeepSeek / Ollama | 仅 AI 功能需要 |
 
-#### 安装步骤
+> **注意**：`dalfox` 和 `XSStrike` 已内置在项目中，无需单独安装。
 
-1. **下载并解压**
+---
 
-   ```bash
-   cd Xsscaner
-   ```
+## 安装步骤
 
-2. **安装 Python 依赖**
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **安装 API 服务器依赖（可选）**
-
-   ```bash
-   pip install -r requirements_docker.txt
-   ```
-
-4. **确保工具权限**
-
-   ```bash
-   chmod +x dalfox/dalfox
-   ```
-
-5. **测试安装**
-   ```bash
-   python Xsscaner.py -u http://testphp.vulnweb.com/listproducts.php?cat=1
-   ```
-
-### Docker 部署
-
-#### 系统要求
-
-- **Docker**: 20.x 或更高版本
-- **Docker Compose**: 1.29.x 或更高版本
-
-#### 快速启动
-
-1. **构建并启动容器**
-
-   ```bash
-   docker-compose up -d
-   ```
-
-2. **仅启动 API 服务**
-
-   ```bash
-   docker-compose up -d xsscaner-api
-   ```
-
-3. **生产环境部署（包含 Nginx）**
-   ```bash
-   docker-compose --profile production up -d
-   ```
-
-#### 手动 Docker 构建
+### 第一步：确认 Python 版本
 
 ```bash
-# 构建镜像
-docker build -t xsscaner-api .
-
-# 运行容器
-docker run -d -p 8000:8000 -v $(pwd)/scan_results:/app/scan_results xsscaner-api
-
-# CLI 模式使用
-docker run --rm -v $(pwd)/results:/app/scan_results xsscaner-api python Xsscaner.py -u http://target.com
+python --version
+# 或
+python3 --version
 ```
 
-## 使用方法
+需要 **3.8 或以上**。如果版本不满足，请从 [python.org](https://www.python.org/downloads/) 下载安装。
 
-### Web UI 使用（推荐）
+---
 
-#### 启动 API 服务器
+### 第二步：安装 Python 依赖包
 
-**本地启动**:
+在项目根目录下执行：
 
 ```bash
-python api_server.py
+pip install requests beautifulsoup4 colorama psutil httpx
+pip install fastapi uvicorn[standard] python-multipart
+pip install flask
 ```
 
-**Docker 启动**:
+或一次安装全部：
 
 ```bash
-docker-compose up -d xsscaner-api
+pip install requests beautifulsoup4 colorama psutil httpx fastapi "uvicorn[standard]" python-multipart flask
 ```
 
-#### 访问 Web UI
+> **Windows 用户**：如果 `pip` 找不到，尝试 `python -m pip install ...`
 
-服务启动后，在浏览器中访问：
+---
 
-- **Web UI 主页**: `http://localhost:8000` 或 `http://localhost:8000/ui`
-- **API 文档 (Swagger)**: `http://localhost:8000/docs`
-- **API 文档 (ReDoc)**: `http://localhost:8000/redoc`
+### 第三步：（可选）配置 AI 功能
 
-#### Web UI 功能
-
-1. **扫描配置**
-   - 输入目标 URL（必填）
-   - 选择扫描模式：基础扫描 / 爬虫增强扫描
-   - 配置爬虫深度、线程数、超时时间等参数
-   - 实时预览等价的 CLI 命令
-
-2. **快捷预设**
-   - 点击「基础扫描」快速填充单 URL 扫描参数
-   - 点击「爬虫增强扫描」快速填充爬虫扫描参数
-
-3. **扫描监控**
-   - 实时查看扫描进度
-   - 查看当前扫描状态和日志
-
-4. **结果查看**
-   - 漏洞统计（高危/中危/低危/总计）
-   - 漏洞明细表格（URL、参数、Payload、来源）
-   - 下载完整扫描报告（ZIP 格式）
-
-#### 演示模式说明
-
-Web UI 界面专为演示设计，在 1366x768 分辨率下投屏效果最佳。
-
-**演示流程示例**：
-
-1. 点击「爬虫增强扫描」预设按钮
-2. 修改目标 URL 为实际测试目标
-3. 点击「创建扫描」
-4. 观察实时进度条和状态更新
-5. 扫描完成后查看漏洞统计和明细表
-6. 点击「下载报告」获取完整结果
-
-### 命令行使用
-
-#### 基本命令格式
-
-```bash
-python Xsscaner.py -u <目标URL> [选项]
-```
-
-#### 参数说明
-
-| 参数               | 说明             | 默认值       |
-| ------------------ | ---------------- | ------------ |
-| `-u, --url`        | 目标 URL（必需） | -            |
-| `--scan-name`      | 扫描任务名称     | scan\_时间戳 |
-| `--crawl`          | 启用爬虫模式     | False        |
-| `--level`          | 爬虫深度         | 1            |
-| `--threads`        | 线程数           | 3            |
-| `--output-dir`     | 输出目录         | scan_results |
-| `--dalfox-options` | Dalfox 额外参数  | -            |
-
-#### 使用示例
-
-```bash
-# 基本扫描
-python Xsscaner.py -u http://target.com
-
-# 指定扫描名称
-python Xsscaner.py -u http://target.com --scan-name target_test
-
-# 深度爬虫扫描
-python Xsscaner.py -u http://target.com --crawl --level 2 --threads 5
-
-# 自定义输出目录
-python Xsscaner.py -u http://target.com --output-dir custom_results
-```
-
-### HTTP API 使用
-
-#### 启动 API 服务
-
-**本地启动**:
-
-```bash
-python api_server.py
-```
-
-**Docker 启动**:
-
-```bash
-docker-compose up -d xsscaner-api
-```
-
-服务启动后，API 将在以下地址可用：
-
-- **API 基础地址**: `http://localhost:8000`
-- **Swagger UI 文档**: `http://localhost:8000/docs`
-- **ReDoc 文档**: `http://localhost:8000/redoc`
-
-#### API 端点
-
-##### 1. 健康检查
-
-**请求**:
-
-```http
-GET /health
-```
-
-**响应**:
+AI 功能默认使用 DeepSeek API，需要在 `ai_config.json` 中填写 API Key：
 
 ```json
 {
-  "status": "healthy",
-  "service": "Xsscaner API",
-  "version": "1.0.0",
-  "timestamp": "2023-XX-XXTXX:XX:XX"
-}
-```
-
-##### 2. URL 扫描
-
-**请求**:
-
-```http
-POST /scan/url
-Content-Type: application/json
-
-{
-  "target_url": "http://target.com/page.php?param=value",
-  "crawl": true,
-  "level": 2,
-  "threads": 5,
-  "timeout": 30
-}
-```
-
-**使用 curl 示例**:
-
-```bash
-curl -X POST "http://localhost:8000/scan/url" \
-     -H "Content-Type: application/json" \
-     -d '{
-       "target_url": "http://testphp.vulnweb.com/listproducts.php?cat=1",
-       "crawl": true,
-       "level": 2
-     }'
-```
-
-**响应**:
-
-```json
-{
-  "success": true,
-  "scan_id": "scan_1693123456_1234",
-  "message": "Scan started successfully",
-  "status_endpoint": "/scan/status/scan_1693123456_1234",
-  "results_endpoint": "/scan/results/scan_1693123456_1234"
-}
-```
-
-##### 3. 文件批量扫描
-
-**请求**:
-
-```http
-POST /scan/file
-Content-Type: multipart/form-data
-
-文件字段名: file
-文件内容: URL列表文件（每行一个URL）
-```
-
-**使用 curl 示例**:
-
-```bash
-curl -X POST "http://localhost:8000/scan/file" \
-     -F "file=@urls.txt" \
-     -F "crawl=true" \
-     -F "level=2"
-```
-
-##### 4. 查询扫描状态
-
-**请求**:
-
-```http
-GET /scan/status/{scan_id}
-```
-
-**响应**:
-
-```json
-{
-  "scan_id": "scan_1693123456_1234",
-  "target_url": "http://target.com",
-  "status": "running",
-  "progress": 45,
-  "message": "Scanning in progress...",
-  "created_at": "2023-XX-XXTXX:XX:XX"
-}
-```
-
-##### 5. 获取扫描结果
-
-**请求**:
-
-```http
-GET /scan/results/{scan_id}
-```
-
-##### 6. 下载结果文件
-
-**请求**:
-
-```http
-GET /scan/download/{scan_id}
-```
-
-**响应**: ZIP 文件下载
-
-**使用 Python requests 示例**:
-
-```python
-import requests
-import time
-
-# 启动扫描
-response = requests.post('http://localhost:8000/scan/url', json={
-    'target_url': 'http://testphp.vulnweb.com/listproducts.php?cat=1',
-    'crawl': True,
-    'level': 2
-})
-
-scan_data = response.json()
-scan_id = scan_data['scan_id']
-
-# 查询状态直到完成
-while True:
-    status_response = requests.get(f'http://localhost:8000/scan/status/{scan_id}')
-    status = status_response.json()
-
-    print(f"状态: {status['status']}, 进度: {status['progress']}%")
-
-    if status['status'] in ['completed', 'failed']:
-        break
-
-    time.sleep(5)
-
-# 获取结果
-if status['status'] == 'completed':
-    results_response = requests.get(f'http://localhost:8000/scan/results/{scan_id}')
-    results = results_response.json()
-    print("扫描结果:", results)
-```
-
-## 输入输出示例
-
-### 输入文件示例
-
-**URL 列表文件 (urls.txt)**:
-
-```
-http://testphp.vulnweb.com/listproducts.php?cat=1
-http://testphp.vulnweb.com/artists.php?artist=1
-http://testphp.vulnweb.com/search.php?test=query
-```
-
-### API 响应示例
-
-#### 成功响应
-
-```json
-{
-  "scan_info": {
-    "scan_id": "scan_1693123456_1234",
-    "status": "completed",
-    "progress": 100,
-    "message": "Scan completed successfully"
-  },
-  "detailed_results": {
-    "final_results": {
-      "total_vulnerabilities": 3,
-      "vulnerabilities": [
-        {
-          "url": "http://target.com/search.php?q=test",
-          "severity": "HIGH",
-          "type": "Reflected",
-          "payload": "<script>alert('XSS')</script>",
-          "parameter": "q",
-          "confidence": 90
-        }
-      ]
-    },
-    "optimized_results": {
-      "total_unique_vulnerabilities": 3,
-      "deduplication_rate": "23.1%"
-    }
+  "enabled": true,
+  "backend": "api",
+  "api": {
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key": "你的DeepSeek API Key",
+    "model": "deepseek-chat",
+    "timeout": 300
   }
 }
 ```
 
-#### 扫描状态响应
+- DeepSeek API Key 申请地址：https://platform.deepseek.com
+- 如果使用本地 Ollama，将 `backend` 改为 `"ollama"`，并确保 Ollama 服务运行在 `http://localhost:11434`
 
-```json
-{
-  "scan_id": "scan_1693123456_1234",
-  "target_url": "http://target.com",
-  "status": "running",
-  "progress": 65,
-  "message": "Running Dalfox URL scan...",
-  "created_at": "2023-XX-XXTXX:XX:XX"
-}
-```
+不配置 AI 也可以正常使用扫描功能，只有 AI 分析和 AI 修复需要。
 
-#### 错误响应
+---
 
-```json
-{
-  "success": false,
-  "message": "Invalid URL format. Must start with http:// or https://",
-  "error": "Validation error"
-}
-```
-
-### 响应字段说明
-
-| 字段名       | 类型    | 说明                                        |
-| ------------ | ------- | ------------------------------------------- |
-| `scan_id`    | string  | 扫描任务唯一标识符                          |
-| `status`     | string  | 扫描状态 (started/running/completed/failed) |
-| `progress`   | int     | 扫描进度百分比 (0-100)                      |
-| `message`    | string  | 当前状态描述信息                            |
-| `target_url` | string  | 目标 URL                                    |
-| `success`    | boolean | 操作是否成功                                |
-
-## 扫描流程
-
-工具按以下三个阶段执行：
-
-### 阶段 1：XSStrike URL 扫描
-
-- 对目标 URL 进行基础扫描
-- 生成注入点文件
-- 发现潜在漏洞
-
-### 阶段 2：Dalfox URL 扫描
-
-- 使用爬虫发现更多页面
-- 执行深度扫描
-- 验证漏洞有效性
-
-### 阶段 3：组合扫描
-
-- 基于 XSStrike 结果进行 Dalfox 文件扫描
-- 交叉验证漏洞
-- 生成最终报告
-
-## 输出结果
-
-每次扫描会在`scan_results/扫描名称/`目录下生成以下文件：
-
-### 主要结果文件
-
-- `final_xss_results.json` - 最终漏洞结果（JSON 格式）
-- `scan_summary.txt` - 扫描总结报告
-- `optimized_xss_results.json` - 优化后的结果
-- `injection_points_simple.txt` - 简化的注入点列表
-
-### 分阶段结果
-
-```
-1_xsstrike_url_scan/
-├── injectable_urls.txt          # XSStrike发现的注入点
-└── vulnerable_findings.json     # XSStrike发现的漏洞
-
-2_dalfox_url_scan/
-├── crawled_urls.txt            # 爬虫发现的URL
-├── dalfox_url_report.json      # Dalfox URL扫描报告
-└── scan_strategy.txt           # 扫描策略信息
-
-3_dalfox_file_scan/
-├── dalfox_file_report.json     # Dalfox文件扫描报告
-└── dalfox_file_report.txt      # 文本格式报告
-```
-
-## 故障排除
-
-### 常见错误及解决方案
-
-#### 1. Dalfox 权限问题
-
-**错误信息**:
-
-```
-Permission denied: dalfox/dalfox
-```
-
-**解决方案**:
+### 第四步：（Linux/macOS）给 dalfox 添加执行权限
 
 ```bash
 chmod +x dalfox/dalfox
 ```
 
-#### 2. Python 依赖问题
+Windows 不需要此步骤，已内置 `dalfox/dalfox.exe`。
 
-**错误信息**:
+---
 
-```
-ModuleNotFoundError: No module named 'fastapi'
-```
+## 启动与运行
 
-**解决方案**:
+### 启动主服务（API + Web UI）
 
 ```bash
-pip install -r requirements_docker.txt
+python api_server.py
 ```
 
-#### 3. Docker 构建问题
-
-**错误信息**:
+启动成功后终端显示：
 
 ```
-unable to prepare context: unable to evaluate symlinks
+INFO:     Uvicorn running on http://0.0.0.0:8000
 ```
 
-**解决方案**:
+打开浏览器访问：**http://localhost:8000**
 
-- 确保在项目根目录执行 docker 命令
-- 检查 .dockerignore 文件配置
+---
 
-#### 4. API 服务启动问题
-
-**错误信息**:
-
-```
-Address already in use: 8000
-```
-
-**解决方案**:
+### 启动内置靶场（可选，用于测试 AI 修复功能）
 
 ```bash
-# 查找占用进程
-lsof -i :8000
-
-# 或使用不同端口
-docker run -p 8080:8000 xsscaner-api
+python test_target/vulnerable_app.py
 ```
 
-#### 5. 扫描超时问题
+靶场运行在 **http://localhost:8888**，包含 5 种 XSS 漏洞供测试。
 
-**解决方案**:
+> 也可以在 Web UI 右下角点击 **⊙ 靶场** 按钮一键启动/停止靶场。
 
-- 增加 timeout 参数值
-- 减少 threads 数量
-- 降低 crawl level
+---
+
+## Web UI 使用说明
+
+### 1. 扫描目标
+
+打开 http://localhost:8000，在顶部输入框填写目标 URL：
+
+```
+http://localhost:8888/xss/reflect?q=test
+```
+
+点击 **开始扫描** 按钮，右侧实时显示扫描进度。
+
+**扫描名称**（可选）：给本次扫描起一个便于识别的名字，留空则自动生成。
+
+---
+
+### 2. 扫描模式说明
+
+#### 普通扫描（默认）
+
+直接测试你提供的 URL 及其参数，速度快，适合已知有参数的 URL：
+
+```
+http://example.com/search?q=test     ← 只测试 q 参数
+```
+
+#### 爬虫模式（Crawl）
+
+以目标 URL 为起点，**自动爬取整个网站**的所有链接和表单，逐一测试：
+
+```
+http://example.com/                  ← 自动发现 /search、/login、/comment 等所有页面
+```
+
+适合不知道哪里有漏洞、需要全面检测的场景。
+
+**爬虫相关参数：**
+
+| 参数 | 说明 | 建议值 |
+|------|------|--------|
+| **爬取深度 (Level)** | 从起始页往下爬几层链接 | 小站点 2-3，大站点 1 |
+| **线程数 (Threads)** | 并发测试数量 | 网络好用 5，普通用 3 |
+| **超时 (Timeout)** | 每个请求等待秒数 | 30-60 秒 |
+
+> **靶场爬虫示例**：扫描 `http://localhost:8888` 并开启爬虫，可自动发现 `/xss/reflect`、`/xss/stored`、`/xss/attr` 等全部漏洞端点。
+
+---
+
+### 3. 查看结果
+
+扫描完成后，右侧面板显示：
+
+- **漏洞统计**：发现漏洞总数、高危/中危/低危数量
+- **漏洞列表**：每条记录包含触发 URL、注入参数、有效 Payload、来源工具
+- **下载报告**：点击下载按钮获取 ZIP 格式完整报告
+
+**为什么同一个参数有很多条记录？**
+
+扫描器会用 10~20 种不同的 payload 测试每个注入点，每个成功的 payload 独立记录一条。它们本质上是**同一个漏洞的多种利用方式**，修复根因（添加转义）后全部同时消失。
+
+---
+
+### 4. AI 分析
+
+扫描完成后，点击 **Re-analyze（AI 分析）** 按钮：
+
+- AI 读取所有漏洞，分析危害等级和利用场景
+- 生成可读性强的安全分析报告
+- 结果保存在 `scan_results/<扫描名>/ai_analysis_results.json`
+
+> 需要先在 `ai_config.json` 配置有效的 API Key。
+
+---
+
+### 5. AI 修复漏洞
+
+这是本工具的核心功能，支持对**本机目标**（localhost）进行白盒自动修复。
+
+**操作步骤：**
+
+1. 扫描到漏洞后，在漏洞列表每一行右侧点击 **AI 修复** 按钮
+2. AI 自动读取目标源代码，定位漏洞所在行
+3. 弹出 Diff 面板，左侧显示有漏洞的原始代码，右侧显示修复后的代码
+4. 确认修复方案后，点击 **应用修复**
+5. 点击 **验证修复** 自动重新请求该 URL，确认漏洞是否消失
+6. 再次扫描，结果应显示 0 个漏洞
+
+**修复模式说明：**
+
+| 模式 | 适用场景 | 能否自动应用 |
+|------|----------|-------------|
+| **白盒模式** | 目标运行在 localhost，可读取源代码 | ✅ 可以 |
+| **黑盒模式** | 目标是外部网站，无法读取源代码 | ❌ 仅展示修复建议 |
+
+---
+
+### 6. 使用内置靶场
+
+内置靶场（`test_target/vulnerable_app.py`）包含 5 种 XSS 漏洞，专为测试 AI 修复功能设计：
+
+| 路径 | 漏洞类型 | 说明 |
+|------|----------|------|
+| `/xss/reflect?q=<payload>` | 反射型 XSS | GET 参数直接注入页面 |
+| `/xss/attr?name=<payload>` | 属性注入 XSS | 参数注入 HTML 属性 |
+| `/xss/stored` | 存储型 XSS | 评论内容未转义，持久存储 |
+| `/xss/dom` | DOM XSS | JS 将 hash 值写入 innerHTML |
+| `/xss/json?callback=<payload>` | JSONP 注入 | callback 参数未验证 |
+
+**完整测试流程：**
+
+```
+1. 启动靶场  →  右下角靶场按钮 → 启动靶场
+2. 填入目标  →  扫描框点"使用靶场 URL"自动填入
+3. 开始扫描  →  点击"开始扫描"
+4. AI 修复   →  漏洞列表点"AI 修复"→ 查看 Diff → 应用
+5. 验证修复  →  点"验证修复"或重新扫描
+```
+
+---
+
+## AI 功能配置
+
+配置文件：`ai_config.json`（项目根目录）
+
+### 使用 DeepSeek API（推荐）
+
+```json
+{
+  "enabled": true,
+  "backend": "api",
+  "api": {
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxx",
+    "model": "deepseek-chat",
+    "timeout": 300
+  },
+  "language": "zh",
+  "max_tokens": 8192
+}
+```
+
+### 使用 OpenAI API
+
+```json
+{
+  "enabled": true,
+  "backend": "api",
+  "api": {
+    "base_url": "https://api.openai.com/v1",
+    "api_key": "sk-xxxxxxxxxxxxxxxxxxxxxxxx",
+    "model": "gpt-4o",
+    "timeout": 120
+  }
+}
+```
+
+### 使用本地 Ollama（离线模式）
+
+先安装 Ollama 并拉取模型：
+
+```bash
+# 安装 Ollama: https://ollama.com
+ollama pull qwen2.5:7b
+```
+
+然后配置：
+
+```json
+{
+  "enabled": true,
+  "backend": "ollama",
+  "ollama": {
+    "base_url": "http://localhost:11434",
+    "model": "qwen2.5:7b",
+    "timeout": 120
+  }
+}
+```
+
+> **提示**：修改 `ai_config.json` 无需重启服务，下次 AI 调用时自动读取新配置。
+
+---
+
+## 项目结构
+
+```
+Xss/
+├── api_server.py           # 主服务：FastAPI + Web UI 后端
+├── Xsscaner.py             # 扫描核心逻辑（XSStrike + Dalfox 编排）
+├── ai_analyzer.py          # AI 分析模块（漏洞危害分析）
+├── vulnerability_fixer.py  # AI 修复模块（代码定位 + 补丁生成）
+├── ai_config.json          # AI 配置（API Key、模型等）
+│
+├── test_target/
+│   └── vulnerable_app.py   # 内置 Flask 漏洞靶场（端口 8888）
+│
+├── XSStrike/               # XSStrike 扫描引擎（已内置）
+├── dalfox/
+│   ├── dalfox             # Linux/macOS 二进制
+│   └── dalfox.exe         # Windows 二进制（已内置）
+│
+├── static/                 # Web UI 前端资源（JS / CSS）
+├── templates/              # HTML 模板
+│
+├── scan_results/           # 扫描结果存储目录（自动生成）
+│   └── <扫描名>/
+│       ├── final_xss_results.json      # 最终漏洞列表
+│       ├── optimized_xss_results.json  # 去重优化后的结果
+│       ├── scan_summary.txt            # 扫描摘要
+│       ├── ai_analysis_results.json    # AI 分析结果（如有）
+│       └── ai_report.txt              # AI 分析报告（如有）
+│
+├── requirements.txt        # 基础依赖
+├── requirements_docker.txt # 完整依赖（含 API 服务器）
+└── README.md               # 本文件
+```
+
+---
 
 ## 常见问题
 
-### Q: 支持哪些类型的 XSS 检测？
+### Q：安装后运行 `python api_server.py` 提示缺少模块？
 
-A: 工具支持检测：
-
-- 反射型 XSS (Reflected XSS)
-- 存储型 XSS (Stored XSS)
-- DOM 型 XSS (DOM-based XSS)
-- 基于各种编码和过滤绕过的 XSS
-
-### Q: API 扫描结果保存多长时间？
-
-A:
-
-- 内存中的扫描状态：服务重启后清空
-- 文件系统中的详细结果：永久保存在 scan_results 目录
-- 建议定期清理旧的扫描结果以节省磁盘空间
-
-### Q: 如何提高扫描准确率？
-
-A:
-
-1. 启用爬虫模式 (`crawl: true`)
-2. 适当增加爬虫深度 (`level: 2-3`)
-3. 使用合适的线程数 (`threads: 3-5`)
-4. 检查网络连接稳定性
-5. 确保目标网站可正常访问
-
-### Q: Docker 容器如何持久化扫描结果？
-
-A: 使用 volume 挂载：
+确认安装了全部依赖：
 
 ```bash
-docker run -v $(pwd)/scan_results:/app/scan_results xsscaner-api
+pip install requests beautifulsoup4 colorama psutil httpx fastapi "uvicorn[standard]" python-multipart flask
 ```
 
-或使用 docker-compose（已配置）：
+如果 pip 无法找到，用 `python -m pip install ...`。
+
+---
+
+### Q：`8000` 端口被占用怎么办？
+
+修改 `api_server.py` 最后几行的端口号，或：
 
 ```bash
-docker-compose up -d
+# Windows：查看占用进程
+netstat -ano | findstr :8000
+
+# 临时使用其他端口（需修改 api_server.py 中的 port=8000）
 ```
 
-### Q: 可以同时运行多个扫描任务吗？
+---
 
-A:
+### Q：靶场启动后扫描没有发现漏洞？
 
-- API 模式：支持多个异步扫描任务
-- CLI 模式：需要分别运行多个进程实例
-- Docker：可以启动多个容器实例
+1. 确认靶场正在运行（浏览器访问 `http://localhost:8888` 能看到页面）
+2. 扫描 URL 填写带参数的地址，例如 `http://localhost:8888/xss/reflect?q=test`
+3. 或者开启爬虫模式扫描整个 `http://localhost:8888`
 
-### Q: 如何自定义扫描参数？
+---
 
-A:
+### Q：AI 修复点击后转圈很久？
 
-- CLI：使用命令行参数
-- API：在请求 body 中指定参数
-- 高级配置：修改 dalfox_config.json
+- 检查 `ai_config.json` 中 API Key 是否正确
+- 检查网络是否能访问 DeepSeek API（`https://api.deepseek.com`）
+- 使用 Ollama 时确认 Ollama 服务已启动：`ollama serve`
 
-## 性能优化
+---
 
-### 扫描性能调优
+### Q：修复后再次扫描仍然显示"No results yet"？
 
-1. **线程数量调整**
+"No results yet" 表示**扫描完成且未发现漏洞**，这是修复成功的预期结果，不是错误。
 
-   - 网络较好：threads = 5-10
-   - 网络一般：threads = 3-5
-   - 网络较差：threads = 1-3
+---
 
-2. **爬虫深度控制**
+### Q：Re-analyze 提示"该扫描未发现漏洞"？
 
-   - 小型站点：level = 2-3
-   - 中型站点：level = 1-2
-   - 大型站点：level = 1
+说明该扫描没有找到任何 XSS 漏洞，无需 AI 分析。请先扫描一个有漏洞的目标（如靶场）。
 
-3. **超时时间设置**
-   - 快速扫描：timeout = 10-20s
-   - 标准扫描：timeout = 30-60s
-   - 深度扫描：timeout = 60-120s
+---
 
-### Docker 性能优化
+### Q：什么情况适合用爬虫模式，什么情况不适合？
 
-```bash
-# 限制容器资源使用
-docker run --memory=2g --cpus=2 -p 8000:8000 xsscaner-api
+| 情况 | 推荐模式 |
+|------|----------|
+| 只测试某一个已知参数 | 普通扫描，速度快 |
+| 不清楚哪个页面有漏洞 | 爬虫模式，全面扫描 |
+| 目标是大型网站 | 爬虫模式 + Level 1，避免过慢 |
+| 本地靶场全量测试 | 爬虫模式 + Level 2 |
 
-# 使用 SSD 存储卷
-docker run -v /fast-storage/scan_results:/app/scan_results xsscaner-api
-```
-
-## 安全注意事项
-
-1. **授权确认**: 确保对目标站点有合法测试授权
-2. **网络隔离**: 在隔离的测试网络环境中使用
-3. **数据保护**: 扫描结果可能包含敏感信息，注意保护
-4. **访问控制**: 生产环境部署时启用身份认证
-5. **率限控制**: 避免对目标站点造成过大压力
-
-## 技术架构
-
-### 核心组件
-
-1. **XSStrike**: Python XSS 扫描引擎
-2. **Dalfox**: Go 语言 XSS 扫描工具
-3. **FastAPI**: Python Web 框架，提供 API 服务
-4. **Uvicorn**: ASGI 服务器
-5. **Docker**: 容器化部署平台
-
-### 工作流程
-
-1. **URL 解析**: 解析目标 URL 和参数
-2. **爬虫发现**: 自动发现更多测试页面
-3. **漏洞检测**: 多工具并行扫描
-4. **结果合并**: 去重和优化扫描结果
-5. **报告生成**: 生成多格式扫描报告
+---
 
 ## 免责声明
 
-本工具仅供授权的安全测试使用。使用者需确保：
+本工具仅供**已获授权的安全测试**使用。
 
-- 已获得目标系统的合法测试授权
-- 遵守相关法律法规和道德规范
-- 承担使用工具的风险和责任
-
-未经授权的扫描测试可能违反法律法规，开发者不承担任何法律责任。
-
-## 技术支持
-
-如遇到技术问题，请检查以下项目：
-
-1. Python 版本和依赖包安装
-2. Docker 环境配置
-3. 网络连接状况
-4. 目标站点访问权限
-5. 工具文件完整性
+- 请确保你已获得目标系统所有者的书面测试授权
+- 禁止用于任何未经授权的渗透测试或攻击行为
+- 使用者须对自己的行为承担全部法律责任
+- 开发者不对任何滥用行为承担责任

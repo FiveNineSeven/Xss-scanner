@@ -1,0 +1,9 @@
+[
+    {
+        "url": "http://localhost:8888/xss/reflect",
+        "parameter": "q",
+        "payload": "<d3v%0aonmOUsEOvER%0d=%0d(confirm)()%0dx>v3dm0s",
+        "confidence": 10,
+        "mode": "crawl"
+    }
+]

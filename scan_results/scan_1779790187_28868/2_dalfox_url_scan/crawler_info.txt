@@ -1,0 +1,9 @@
+URL (5 )
+==================================================
+http://localhost:8888/xss/stored?param=
+http://localhost:8888/xss/stored?test=
+http://localhost:8888/xss/stored?in=
+http://localhost:8888/xss/stored?input=
+http://localhost:8888/xss/stored?value=
+
+: 0 

@@ -28,6 +28,7 @@ import shutil
 import asyncio
 import logging
 import tempfile
+import subprocess
 from pathlib import Path
 from typing import Dict, List, Optional, Any
 from datetime import datetime
@@ -55,6 +56,13 @@ try:
     AI_AVAILABLE = True
 except ImportError:
     AI_AVAILABLE = False
+
+# Vulnerability fixer (optional)
+try:
+    from vulnerability_fixer import VulnerabilityFixer, FixProposal
+    FIXER_AVAILABLE = True
+except ImportError:
+    FIXER_AVAILABLE = False
 
 logger = logging.getLogger(__name__)
 
@@ -518,6 +526,20 @@ async def trigger_ai_analysis(scan_id: str):
     if not results_dir.exists():
         raise HTTPException(404, "扫描结果目录未找到")
 
+    # Pre-check: confirm scan has vulnerabilities worth analyzing
+    for fname in ("optimized_xss_results.json", "final_xss_results.json"):
+        fpath = results_dir / fname
+        if fpath.exists():
+            try:
+                data = json.loads(fpath.read_text("utf-8"))
+                if isinstance(data, list) and len(data) == 0:
+                    raise HTTPException(400, "该扫描未发现漏洞，无需进行 AI 分析")
+            except HTTPException:
+                raise
+            except Exception:
+                pass
+            break
+
     loop = asyncio.get_event_loop()
 
     try:
@@ -534,15 +556,16 @@ async def trigger_ai_analysis(scan_id: str):
             scanner.run_ai_analysis,
             config,
         )
-        if result:
-            return {"success": True, "total_analyzed": result.get("total_analyzed", 0)}
-        else:
-            raise HTTPException(500, "AI analysis returned no results")
     except RuntimeError as e:
         raise HTTPException(502, str(e))
     except Exception as e:
         logger.error(f"AI analysis failed for {scan_id}: {e}")
         raise HTTPException(500, f"AI analysis failed: {e}")
+
+    if not result:
+        raise HTTPException(500, "AI 分析未返回结果，请检查 AI 配置及网络连接")
+
+    return {"success": True, "total_analyzed": result.get("total_analyzed", 0)}
 
 
 # ============================================================================
@@ -730,10 +753,275 @@ async def _run_batch_scan(scan_id: str, urls: List[str], options: dict):
 
 
 # ============================================================================
+# Fix Store & Target Process Management
+# ============================================================================
+fix_store: Dict[str, dict] = {}        # fix_id → FixProposal.to_dict()
+_target_proc: Optional[Any] = None     # subprocess.Popen for test target
+_TARGET_PORT = 8888
+_TARGET_SCRIPT = Path("test_target/vulnerable_app.py")
+
+
+def _start_target() -> bool:
+    """Start the local vulnerable test target server."""
+    global _target_proc
+    _stop_target()
+    if not _TARGET_SCRIPT.exists():
+        return False
+    env = os.environ.copy()
+    env["TARGET_PORT"] = str(_TARGET_PORT)
+    kwargs: dict = {}
+    if sys.platform == "win32":
+        kwargs["creationflags"] = 0x08000000  # CREATE_NO_WINDOW
+    _target_proc = subprocess.Popen(
+        [sys.executable, str(_TARGET_SCRIPT)],
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        **kwargs,
+    )
+    import time as _t; _t.sleep(1.5)
+    return _target_proc.poll() is None
+
+
+def _stop_target():
+    global _target_proc
+    if _target_proc is not None:
+        try:
+            _target_proc.terminate()
+            _target_proc.wait(timeout=3)
+        except Exception:
+            try:
+                _target_proc.kill()
+            except Exception:
+                pass
+        _target_proc = None
+
+
+def _is_target_running() -> bool:
+    return _target_proc is not None and _target_proc.poll() is None
+
+
+# ============================================================================
+# Fix Endpoints
+# ============================================================================
+
+@app.post("/fix/analyze")
+async def fix_analyze(
+    scan_id: str,
+    vuln_index: int,
+):
+    """Generate an AI fix proposal for a specific vulnerability in a completed scan."""
+    if not FIXER_AVAILABLE or not AI_AVAILABLE:
+        raise HTTPException(400, "AI 修复模块未安装")
+
+    if scan_id not in scan_store:
+        raise HTTPException(404, "扫描任务未找到")
+    scan = scan_store[scan_id]
+    if scan["status"] != "completed":
+        raise HTTPException(400, "只能对已完成的扫描生成修复方案")
+
+    # Load vulnerabilities from results
+    results_dir = Path(scan.get("options", {}).get("output_dir", "scan_results")) / scan_id
+    vulns: list = []
+    for fname in ("final_xss_results.json", "optimized_xss_results.json"):
+        fpath = results_dir / fname
+        if fpath.exists():
+            try:
+                data = json.loads(fpath.read_text("utf-8"))
+                if isinstance(data, list):
+                    vulns = data
+                    break
+            except Exception:
+                pass
+
+    if not vulns:
+        raise HTTPException(404, "未找到漏洞数据，请先完成扫描")
+    if vuln_index < 0 or vuln_index >= len(vulns):
+        raise HTTPException(400, f"vuln_index 超出范围 (0-{len(vulns)-1})")
+
+    config = load_ai_config()
+    config.enabled = True
+
+    loop = asyncio.get_event_loop()
+    try:
+        fixer = VulnerabilityFixer(config)
+        proposal: FixProposal = await loop.run_in_executor(
+            thread_pool,
+            lambda: fixer.propose_fix(scan_id, vuln_index, vulns[vuln_index]),
+        )
+        fix_store[proposal.fix_id] = proposal.to_dict()
+        return proposal.to_dict()
+    except RuntimeError as exc:
+        raise HTTPException(502, str(exc))
+    except Exception as exc:
+        logger.error("fix analyze failed: %s", exc)
+        raise HTTPException(500, f"AI 修复分析失败: {exc}")
+
+
+@app.post("/fix/apply/{fix_id}")
+async def fix_apply(fix_id: str, background_tasks: BackgroundTasks):
+    """Apply the fix to the source file and restart the test target."""
+    if fix_id not in fix_store:
+        raise HTTPException(404, "修复提案未找到")
+
+    proposal_dict = fix_store[fix_id]
+    if proposal_dict.get("status") == "applied":
+        raise HTTPException(400, "该修复已经被应用过了")
+    if proposal_dict.get("mode") != "whitebox":
+        raise HTTPException(400, "黑盒模式修复只能查看代码示例，无法自动应用")
+
+    config = load_ai_config()
+    fixer = VulnerabilityFixer(config)
+
+    # Reconstruct FixProposal from stored dict
+    from vulnerability_fixer import FixProposal as FP
+    proposal = FP(**{k: v for k, v in proposal_dict.items()})
+
+    loop = asyncio.get_event_loop()
+    try:
+        result = await loop.run_in_executor(thread_pool, lambda: fixer.apply_fix(proposal))
+        # Update store
+        fix_store[fix_id] = proposal.to_dict()
+        # Restart target in background if it's running
+        if _is_target_running():
+            background_tasks.add_task(_restart_target_bg)
+        return result
+    except (ValueError, FileNotFoundError) as exc:
+        raise HTTPException(400, str(exc))
+    except Exception as exc:
+        logger.error("fix apply failed: %s", exc)
+        raise HTTPException(500, f"应用修复失败: {exc}")
+
+
+async def _restart_target_bg():
+    """Background task: restart test target after fix applied."""
+    loop = asyncio.get_event_loop()
+    await loop.run_in_executor(thread_pool, _start_target)
+
+
+@app.post("/fix/verify/{fix_id}")
+async def fix_verify(fix_id: str):
+    """Re-scan the vulnerable URL to verify the fix was effective."""
+    if fix_id not in fix_store:
+        raise HTTPException(404, "修复提案未找到")
+
+    proposal_dict = fix_store[fix_id]
+    if proposal_dict.get("status") not in ("applied", "verified"):
+        raise HTTPException(400, "请先应用修复，再进行验证")
+
+    config = load_ai_config()
+    fixer = VulnerabilityFixer(config)
+
+    from vulnerability_fixer import FixProposal as FP
+    proposal = FP(**{k: v for k, v in proposal_dict.items()})
+
+    loop = asyncio.get_event_loop()
+    try:
+        result = await loop.run_in_executor(thread_pool, lambda: fixer.verify_fix(proposal))
+        fix_store[fix_id] = proposal.to_dict()
+        return result
+    except Exception as exc:
+        logger.error("fix verify failed: %s", exc)
+        raise HTTPException(500, f"验证失败: {exc}")
+
+
+@app.get("/fix/list")
+async def fix_list(scan_id: Optional[str] = None):
+    """List all fix proposals, optionally filtered by scan_id."""
+    items = list(fix_store.values())
+    if scan_id:
+        items = [f for f in items if f.get("scan_id") == scan_id]
+    items.sort(key=lambda x: x.get("created_at", ""), reverse=True)
+    return items
+
+
+@app.get("/fix/{fix_id}")
+async def fix_get(fix_id: str):
+    if fix_id not in fix_store:
+        raise HTTPException(404, "修复提案未找到")
+    return fix_store[fix_id]
+
+
+# ============================================================================
+# Test Target Management Endpoints
+# ============================================================================
+
+@app.get("/target/info")
+async def target_info():
+    """Return test target status and URL."""
+    running = _is_target_running()
+    return {
+        "running": running,
+        "url": f"http://localhost:{_TARGET_PORT}" if running else None,
+        "target_port": _TARGET_PORT,
+        "source_exists": _TARGET_SCRIPT.exists(),
+        "vulnerabilities": [
+            {"path": "/xss/reflect", "param": "q",        "type": "反射型 XSS"},
+            {"path": "/xss/attr",    "param": "name",      "type": "属性注入 XSS"},
+            {"path": "/xss/stored",  "param": "comment",   "type": "存储型 XSS"},
+            {"path": "/xss/dom",     "param": "#hash",     "type": "DOM XSS"},
+            {"path": "/xss/json",    "param": "callback",  "type": "JSONP 注入"},
+        ],
+    }
+
+
+@app.post("/target/start")
+async def target_start():
+    """Start the local test target server."""
+    if not _TARGET_SCRIPT.exists():
+        raise HTTPException(404, "靶场脚本不存在，请确认 test_target/vulnerable_app.py")
+    if _is_target_running():
+        return {"success": True, "message": "靶场已在运行", "url": f"http://localhost:{_TARGET_PORT}"}
+
+    loop = asyncio.get_event_loop()
+    ok = await loop.run_in_executor(thread_pool, _start_target)
+    if ok:
+        return {"success": True, "message": "靶场已启动", "url": f"http://localhost:{_TARGET_PORT}"}
+    raise HTTPException(500, "靶场启动失败，请检查 Flask 是否已安装 (pip install flask)")
+
+
+@app.post("/target/stop")
+async def target_stop():
+    """Stop the local test target server."""
+    if not _is_target_running():
+        return {"success": True, "message": "靶场未在运行"}
+    loop = asyncio.get_event_loop()
+    await loop.run_in_executor(thread_pool, _stop_target)
+    return {"success": True, "message": "靶场已停止"}
+
+
+@app.post("/target/reset")
+async def target_reset():
+    """Reset the test target data (clears stored XSS comments)."""
+    data_file = Path("test_target/data.json")
+    data_file.write_text('{"comments": []}', "utf-8")
+
+    # Also restore source file from backup if exists
+    src = Path("test_target/vulnerable_app.py")
+    bak = src.with_suffix(".py.bak")
+    restored = False
+    if bak.exists():
+        src.write_text(bak.read_text("utf-8"), "utf-8")
+        bak.unlink()
+        restored = True
+        # Restart target if running
+        if _is_target_running():
+            loop = asyncio.get_event_loop()
+            await loop.run_in_executor(thread_pool, _start_target)
+
+    return {
+        "success": True,
+        "message": "数据已重置" + ("，源码已从备份恢复" if restored else ""),
+        "source_restored": restored,
+    }
+
+
+# ============================================================================
 # Shutdown
 # ============================================================================
 @app.on_event("shutdown")
 async def shutdown_event():
+    _stop_target()
     thread_pool.shutdown(wait=False)
 
 

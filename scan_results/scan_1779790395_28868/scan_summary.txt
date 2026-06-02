@@ -1,0 +1,26 @@
+XSS
+============================================================
+
+: http://localhost:8888/xss/stored
+: 2026-05-26 18:13:22
+: scan_1779790395_28868
+
+:
+  XSStrike: 1 
+  Dalfox: 0 
+  : 1 
+
+:
+  Unknown: 1 
+
+:
+------------------------------------------------------------
+
+ #1
+  : XSStrike
+  URL: http://localhost:8888/xss/stored
+  : comment
+  Payload: <DeTaiLS%0aONtOGglE+=+(confirm)()%0dx>
+  : N/A
+  : N/A
+

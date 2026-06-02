@@ -74,4 +74,19 @@ const API = {
 
     cancelScan(id)  { return this._fetch(`/scan/cancel/${id}`,  { method: 'POST' }); },
     deleteScan(id)  { return this._fetch(`/scan/${id}`,         { method: 'DELETE' }); },
+
+    // Fix proposals
+    fixAnalyze(scanId, vulnIndex) {
+        return this._fetch(`/fix/analyze?scan_id=${encodeURIComponent(scanId)}&vuln_index=${vulnIndex}`, { method: 'POST' });
+    },
+    fixApply(fixId)  { return this._fetch(`/fix/apply/${fixId}`,  { method: 'POST' }); },
+    fixVerify(fixId) { return this._fetch(`/fix/verify/${fixId}`, { method: 'POST' }); },
+    fixGet(fixId)    { return this._fetch(`/fix/${fixId}`); },
+    fixList(scanId)  { return this._fetch(`/fix/list` + (scanId ? `?scan_id=${encodeURIComponent(scanId)}` : '')); },
+
+    // Test target management
+    targetInfo()  { return this._fetch('/target/info'); },
+    targetStart() { return this._fetch('/target/start', { method: 'POST' }); },
+    targetStop()  { return this._fetch('/target/stop',  { method: 'POST' }); },
+    targetReset() { return this._fetch('/target/reset', { method: 'POST' }); },
 };

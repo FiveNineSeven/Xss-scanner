@@ -1,0 +1,22 @@
+{
+  "model": "deepseek-chat",
+  "backend": "api",
+  "analyzed_at": "2026-05-26T18:10:29.125244",
+  "total_analyzed": 1,
+  "results": [
+    {
+      "index": 0,
+      "url": "http://localhost:8888/xss/stored",
+      "parameter": "comment",
+      "payload": "<DeTaiLS%0aONtOGglE+=+(confirm)()%0dx>",
+      "severity": "Unknown",
+      "source": "XSStrike",
+      "explanation": "这是一个存储型XSS漏洞。攻击者通过comment参数提交了包含事件处理器（onToggle）的HTML标签，payload使用换行符（%0a）和回车符（%0d）绕过输入过滤，当其他用户访问存储了该payload的页面时，浏览器会执行confirm()函数。",
+      "is_false_positive": false,
+      "fp_confidence": 9,
+      "false_positive_reason": "XSStrike工具以高置信度（10）报告该漏洞，payload使用了换行符绕过技术，表明输入过滤机制不完善。存储型XSS通常需要验证数据是否持久化并在前端渲染，但基于工具的专业性和payload的有效性，判断为真漏洞的可能性极高。",
+      "impact": "攻击者可以在页面中注入恶意脚本，当其他用户访问包含该评论的页面时，脚本会自动执行。可能导致用户会话劫持、敏感信息窃取（如Cookie、Token）、页面内容篡改、钓鱼攻击等严重后果。由于是存储型XSS，影响范围更广，所有访问该页面的用户都可能受害。",
+      "fix": "1. 对用户输入进行严格的HTML实体编码，特别是将<、>、'、\"、&等特殊字符转换为HTML实体。2. 使用白名单过滤，只允许安全的HTML标签和属性。3. 设置Content-Security-Policy（CSP）响应头，限制脚本执行来源。4. 对输出到HTML上下文的数据进行上下文相关的编码（如使用OWASP Java Encoder或ESAPI）。5. 避免使用用户输入直接拼接HTML，优先使用安全的模板引擎或DOM操作API。"
+    }
+  ]
+}

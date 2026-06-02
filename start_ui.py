@@ -57,7 +57,7 @@ def main():
         sys.exit(1)
 
     # Configuration
-    host = "0.0.0.0"
+    host = "127.0.0.1"
     port = 8000
     ui_url = f"http://localhost:{port}"
 

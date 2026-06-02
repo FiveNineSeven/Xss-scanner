@@ -1,15 +1,15 @@
 {
-  "enabled": false,
-  "backend": "ollama",
+  "enabled": true,
+  "backend": "api",
   "ollama": {
     "base_url": "http://localhost:11434",
     "model": "qwen2.5:7b",
     "timeout": 120
   },
   "api": {
-    "base_url": "https://api.openai.com/v1",
-    "api_key": "",
-    "model": "gpt-4o-mini",
+    "base_url": "https://api.deepseek.com/v1",
+    "api_key": "sk-24051e44d0f041b2a3bdf0491b857c73",
+    "model": "deepseek-chat",
     "timeout": 300
   },
   "language": "zh",

@@ -1,0 +1,25 @@
+XSS
+============================================================
+
+ 1 
+
+:
+  Unknown: 1 
+
+:
+  /xss/stored: 1 
+
+:
+------------------------------------------------------------
+
+ #1
+  URL: /xss/stored
+  : http://localhost:8888/xss/stored
+  : comment
+  Payload: <DeTaiLS%0aONtOGglE+=+(confirm)()%0dx>
+  : Unknown
+  : 
+  : XSStrike
+  Payload: 1
+  : 25
+

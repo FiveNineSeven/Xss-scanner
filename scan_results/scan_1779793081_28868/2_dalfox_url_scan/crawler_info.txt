@@ -1,0 +1,9 @@
+URL (5 )
+==================================================
+http://localhost:8888/xss/reflect?q=test&in=
+http://localhost:8888/xss/reflect?q=test&input=
+http://localhost:8888/xss/reflect?q=test&param=
+http://localhost:8888/xss/reflect?q=test&test=
+http://localhost:8888/xss/reflect?q=test&search=
+
+: 26 

